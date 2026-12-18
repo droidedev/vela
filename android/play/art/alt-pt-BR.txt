@@ -1,0 +1,20 @@
+icon-512.png
+Um pequeno veleiro cruza um lago entre montanhas, sob o sol, em pixel art.
+
+feature-1024x500.png
+VELA. Você escolhe o que ver. Um veleiro navega por um lago cercado por pinheiros e montanhas.
+
+01-modo-foco.png
+Paisagem diurna e lista dos seis aplicativos. O Modo Foco tem oito filtros ativos no Instagram e no YouTube.
+
+02-instagram.png
+Os filtros de Reels, Explorar e sugestões estão ligados. O feed inicial está liberado.
+
+03-tema-escuro.png
+Um veleiro sob a lua no tema escuro. Treze filtros ativos em quatro aplicativos.
+
+04-youtube.png
+Cinco opções do YouTube para ocultar Shorts, recomendações da página inicial, vídeos relacionados, miniaturas finais e sugestões na busca.
+
+05-ajustes.png
+Controles para desconectar a VELA, restaurar filtros, escolher a aparência e consultar a privacidade e as licenças.

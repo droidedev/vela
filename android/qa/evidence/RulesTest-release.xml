@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.vela.focus.RulesTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-12-16T11:10:34.261Z" hostname="PC" time="0.075">
+  <properties/>
+  <testcase name="activeSearchAndResultsDoNotBecomeExploreOrHome" classname="app.vela.focus.RulesTest" time="0.017"/>
+  <testcase name="visibleAdBadgesProtectTheWholeCreativeEvenWhenOutsideTheTarget" classname="app.vela.focus.RulesTest" time="0.025"/>
+  <testcase name="offscreenControlAndAdjacentResultDoNotBecomePartOfACard" classname="app.vela.focus.RulesTest" time="0.0"/>
+  <testcase name="hiddenShortcutsDoNotBlockAnEntireBottomOrTopBar" classname="app.vela.focus.RulesTest" time="0.001"/>
+  <testcase name="sensitiveTreesNeverNeedTheirContent" classname="app.vela.focus.RulesTest" time="0.0"/>
+  <testcase name="longSponsoredDescriptionProtectsAdWithoutKeepingBody" classname="app.vela.focus.RulesTest" time="0.001"/>
+  <testcase name="allFeaturesByResourceIdAndOnlyWhenIndividuallyEnabled" classname="app.vela.focus.RulesTest" time="0.002"/>
+  <testcase name="navigationButtonCanOwnSelectedLabelAndTalkBackMetadata" classname="app.vela.focus.RulesTest" time="0.0"/>
+  <testcase name="nativeDialogConsentAndAccountPromptsOverrideAllPreviousMatches" classname="app.vela.focus.RulesTest" time="0.002"/>
+  <testcase name="ignoredTitlesAndUntrustedTextDoNotMaskAnOrdinaryCard" classname="app.vela.focus.RulesTest" time="0.0"/>
+  <testcase name="youtube21KeepsQueryAndScrollResultsUnderSelectedHomePivot" classname="app.vela.focus.RulesTest" time="0.001"/>
+  <testcase name="incidentalTextAndOffscreenGuardsDoNotDisableBlocking" classname="app.vela.focus.RulesTest" time="0.002"/>
+  <testcase name="neverCoverVideoAdControlsOrLeaveShortcutOverlaysOnTop" classname="app.vela.focus.RulesTest" time="0.003"/>
+  <testcase name="aPersistentSearchButtonDoesNotImplyAnActiveQuery" classname="app.vela.focus.RulesTest" time="0.0"/>
+  <testcase name="screenWithNativeYouTubePivotStructureReservesSearchAndSubscriptions" classname="app.vela.focus.RulesTest" time="0.001"/>
+  <testcase name="youtube21LeavesHistorySettingsInteractiveAndShieldsShorts" classname="app.vela.focus.RulesTest" time="0.002"/>
+  <testcase name="relatedAndEndScreenStayBoundedInsideWatchMode" classname="app.vela.focus.RulesTest" time="0.001"/>
+  <testcase name="unselectedShortcutNeverHidesTheFeedAndSearchTabsRemainAccessible" classname="app.vela.focus.RulesTest" time="0.001"/>
+  <testcase name="storiesRemainUsableWithAFeedOrWithJustSuggestionBlocking" classname="app.vela.focus.RulesTest" time="0.0"/>
+  <testcase name="staleAndOversizeRectanglesNeverEscapeTheWindow" classname="app.vela.focus.RulesTest" time="0.001"/>
+  <testcase name="ordinaryWordsInMessagesAndCommentsDoNotTripRules" classname="app.vela.focus.RulesTest" time="0.003"/>
+  <testcase name="allFeaturesByLocalizedNavigationOrBoundedHeadingWithoutSemanticIds" classname="app.vela.focus.RulesTest" time="0.01"/>
+  <testcase name="condensedTopTabsWorkWithoutResourceIdsOnClickableSiblings" classname="app.vela.focus.RulesTest" time="0.0"/>
+  <testcase name="visibleInboxButtonIsProtectedAndDoesNotDisableHomeFeedRule" classname="app.vela.focus.RulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

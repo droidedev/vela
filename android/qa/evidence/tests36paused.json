@@ -1,0 +1,141 @@
+{
+  "lang": "pt",
+  "ids": true,
+  "paused": true,
+  "checks": [
+    {
+      "site": "instagram",
+      "filter": "reels",
+      "safe": false,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "reels",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "explore",
+      "safe": false,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "explore",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "suggestions",
+      "safe": false,
+      "expected": [
+        "init",
+        "target",
+        "safe",
+        "story",
+        "neighbor"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe",
+        "story",
+        "neighbor"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "suggestions",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "feed",
+      "safe": false,
+      "expected": [
+        "init",
+        "target",
+        "safe",
+        "story"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe",
+        "story"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "feed",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    }
+  ]
+}

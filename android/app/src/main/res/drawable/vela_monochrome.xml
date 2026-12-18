@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <group android:translateX="8" android:translateY="8">
+        <path android:fillColor="#ffffff" android:pathData="M6 8h1V7h1V6h4v1h1v1h1v4h-1v1h-1v1H8v-1H7v-1H6ZM4 20h3v-2h3v-1h4v-2h2v-2h2v-2h2V9h2v2h2v2h2v3h2v3h-6v-2h-2v-2h-2v2h-2v2h-2v2H4ZM18 19h2v5h-6v-2h2v-1h2ZM21 21h1v1h1v2h-2ZM12 25h12v1h-2v1h-8v-1h-2ZM6 23h6v1H6Z M9 26h2v1H9Z" />
+    </group>
+</vector>

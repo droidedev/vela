@@ -1,0 +1,22 @@
+Check your Instagram messages and watch Stories with the home feed hidden. Browse your YouTube subscriptions without scrolling past Shorts. You choose what stays visible on each site.
+
+What you can hide
+
+• Instagram and Facebook — Reels, suggested posts, and the home feed
+• YouTube — Shorts, related videos, and homepage recommendations
+• TikTok and X — the For You feed and suggested accounts
+• Reddit — r/popular, r/all, and community suggestions
+
+Getting started
+
+Filters for Instagram and YouTube are on by default. Click the VELA icon in Chrome to adjust individual filters or enable another site.
+
+Switch off Focus Mode to pause all filters. Turn it back on to restore your choices.
+
+Your privacy
+
+All filtering happens in your browser. VELA checks the address and content of supported pages to find what you’ve chosen to hide. It saves only your settings in your local Chrome profile.
+
+We don’t collect or sell your data. VELA never logs your browsing history or sends your data to us or third parties.
+
+VELA is open source and free forever. No ads, no tracking, no subscriptions. You don’t need a VELA account.

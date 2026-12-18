@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- A synthetic, explicitly launched input for debug builds of VELA. -->
+    <application
+        android:allowBackup="false"
+        android:label="VELA • Teste local"
+        android:testOnly="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name=".FixtureActivity"
+            android:exported="true"
+            android:launchMode="singleTop"/>
+    </application>
+</manifest>

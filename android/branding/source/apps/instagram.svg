@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="logo instagram" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+      <defs><linearGradient id="ig" x1=".7" y1="0" x2=".3" y2="1">
+        <stop stop-color="#793cf5"/><stop offset=".35" stop-color="#c62cba"/>
+        <stop offset=".64" stop-color="#f42d61"/><stop offset="1" stop-color="#ffab31"/>
+      </linearGradient></defs>
+      <path fill="url(#ig)" fill-rule="evenodd" d="M3 0h10v1h2v2h1v10h-1v2h-2v1H3v-1H1v-2H0V3h1V1h2Z"/>
+      <path fill="#fff" fill-rule="evenodd" d="M4 2h8v1h1v1h1v8h-1v1h-1v1H4v-1H3v-1H2V4h1V3h1ZM4 3.5V4h-.5v8H4v.5h8V12h.5V4H12v-.5Z M6 5h4v1h1v4h-1v1H6v-1H5V6h1Zm1 1v1H6v2h1v1h2V9h1V7H9V6ZM10.5 4h1.5v1.5h-1.5Z"/></svg>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VELA</string>
+    <string name="service_name">VELA · Modo Foco</string>
+    <string name="service_summary">Cobre as distrações que você escolheu.</string>
+    <string name="service_description">A VELA usa a Acessibilidade para identificar a estrutura, os rótulos, os textos curtos e as posições na tela dos aplicativos selecionados. Uma camada visível cobre os itens filtrados e bloqueia toques nessas áreas. O processamento ocorre no aparelho, sem gravar nem enviar conteúdo. Pause os filtros na VELA ou desligue o serviço aqui.</string>
+    <style name="VelaTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F5F9FC</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#F5F9FC</item>
+        <item name="android:statusBarColor">#F5F9FC</item>
+        <item name="android:colorAccent">#22759C</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

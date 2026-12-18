@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELA — navigate the internet freely.</title>
+  <link rel="icon" href="../assets/vela32.png">
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="../catalog.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <button id="brand" title="View apps" aria-label="VELA · View apps">
+        <img class="wordmark" src="../assets/wordmark.svg" width="93" height="24" alt="VELA">
+      </button>
+      <div class="tools">
+        <button id="theme" class="icon-button"></button>
+        <button id="settings" class="icon-button" aria-label="Settings" title="Settings"></button>
+      </div>
+    </header>
+    <main id="view"></main>
+    <footer>
+      <button id="about"></button>
+      <span id="saved" role="status"></span>
+    </footer>
+  </div>
+</body>
+</html>

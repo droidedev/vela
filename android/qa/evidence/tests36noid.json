@@ -1,0 +1,693 @@
+{
+  "lang": "en",
+  "ids": false,
+  "paused": false,
+  "checks": [
+    {
+      "site": "instagram",
+      "filter": "reels",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "reels",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "explore",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "explore",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "suggestions",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "story",
+        "neighbor"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "story",
+        "neighbor"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "suggestions",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "feed",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "story"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "story"
+      ],
+      "passed": true
+    },
+    {
+      "site": "instagram",
+      "filter": "feed",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "youtube",
+      "filter": "shorts",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "youtube",
+      "filter": "shorts",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "youtube",
+      "filter": "home",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "youtube",
+      "filter": "home",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "youtube",
+      "filter": "related",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "passed": true
+    },
+    {
+      "site": "youtube",
+      "filter": "related",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "youtube",
+      "filter": "endscreen",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "passed": true
+    },
+    {
+      "site": "youtube",
+      "filter": "endscreen",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "youtube",
+      "filter": "search",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "passed": true
+    },
+    {
+      "site": "youtube",
+      "filter": "search",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "tiktok",
+      "filter": "forYou",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "tiktok",
+      "filter": "forYou",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "tiktok",
+      "filter": "explore",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "tiktok",
+      "filter": "explore",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "tiktok",
+      "filter": "suggestions",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "passed": true
+    },
+    {
+      "site": "tiktok",
+      "filter": "suggestions",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "x",
+      "filter": "forYou",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "x",
+      "filter": "forYou",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "x",
+      "filter": "trends",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "passed": true
+    },
+    {
+      "site": "x",
+      "filter": "trends",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "x",
+      "filter": "suggestions",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "passed": true
+    },
+    {
+      "site": "x",
+      "filter": "suggestions",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "x",
+      "filter": "explore",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "x",
+      "filter": "explore",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "facebook",
+      "filter": "reels",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "facebook",
+      "filter": "reels",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "facebook",
+      "filter": "suggestions",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "story",
+        "neighbor"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "story",
+        "neighbor"
+      ],
+      "passed": true
+    },
+    {
+      "site": "facebook",
+      "filter": "suggestions",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "facebook",
+      "filter": "feed",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "story"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "story"
+      ],
+      "passed": true
+    },
+    {
+      "site": "facebook",
+      "filter": "feed",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "reddit",
+      "filter": "popular",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "reddit",
+      "filter": "popular",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "reddit",
+      "filter": "suggestions",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "actions": [
+        "init",
+        "safe",
+        "neighbor"
+      ],
+      "passed": true
+    },
+    {
+      "site": "reddit",
+      "filter": "suggestions",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "reddit",
+      "filter": "feed",
+      "safe": false,
+      "expected": [
+        "init",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "safe"
+      ],
+      "passed": true
+    },
+    {
+      "site": "reddit",
+      "filter": "feed",
+      "safe": true,
+      "expected": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "actions": [
+        "init",
+        "target",
+        "safe"
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<resources>
+    <!-- Stable test selectors. -->
+    <item type="id" name="fixture_site"/>
+    <item type="id" name="fixture_target"/>
+    <item type="id" name="fixture_safe"/>
+    <item type="id" name="fixture_status"/>
+    <item type="id" name="fixture_story"/>
+    <item type="id" name="fixture_neighbor"/>
+
+    <!-- Optional public Android resource names of simulated interface elements. -->
+    <item type="id" name="toolbar"/>
+    <item type="id" name="bottom_navigation"/>
+    <item type="id" name="top_tabs"/>
+    <item type="id" name="stories_tray"/>
+    <item type="id" name="home_feed"/>
+    <item type="id" name="explore_grid"/>
+    <item type="id" name="suggested_posts"/>
+    <item type="id" name="reels_viewer"/>
+    <item type="id" name="shorts_player"/>
+    <item type="id" name="player_view"/>
+    <item type="id" name="related_videos"/>
+    <item type="id" name="end_screen"/>
+    <item type="id" name="extra_search_suggestions"/>
+    <item type="id" name="for_you_feed"/>
+    <item type="id" name="suggested_accounts"/>
+    <item type="id" name="trending_topics"/>
+    <item type="id" name="who_to_follow"/>
+    <item type="id" name="community_suggestions"/>
+    <item type="id" name="popular_feed"/>
+    <item type="id" name="comment_section"/>
+    <item type="id" name="comment_text"/>
+    <item type="id" name="direct_thread"/>
+    <item type="id" name="search_box"/>
+</resources>

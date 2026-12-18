@@ -1,0 +1,12 @@
+node_modules/
+/output/
+.openai/
+.env
+.env.*
+!.env.example
+*.dpapi
+*.lnk
+*.zip
+!/vela-site/dist/VELA-*.zip
+.DS_Store
+Thumbs.db

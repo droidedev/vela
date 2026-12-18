@@ -1,0 +1,12 @@
+{
+  "name": "vela-android-branding",
+  "private": true,
+  "engines": { "node": ">=20.9" },
+  "scripts": {
+    "build": "node assets.cjs && node store.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  }
+}

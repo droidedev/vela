@@ -1,0 +1,133 @@
+.yt-app {
+  --yt-gap: clamp(9px, 2.6cqw, 16px);
+  --yt-dim: #606060;
+  flex: none;
+  background: white;
+  color: #0f0f0f;
+  font: 400 clamp(12px, 2.35cqw, 14px)/1.32 DM, Arial, sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+}
+.yt-app [hidden] { display: none !important }
+.yt-app :is([id], [data-hide], [data-off]) { scroll-margin-top: 60px }
+.yt-app:has(.yt-menu[open]) :is([id], [data-hide], [data-off]) { scroll-margin-top: 86px }
+.yt-app img { width: 100%; height: 100%; object-fit: cover; image-rendering: auto }
+.yt-app button { min-width: 0; cursor: pointer; color: inherit; text-align: inherit }
+.yt-app :focus-visible { outline: 2px solid #065fd4; outline-offset: 1px }
+.yt-app summary { padding: 0; font-size: inherit; letter-spacing: 0 }
+.yt-app details > summary::after { content: none }
+.yt-top, .yt-search, .yt-search span, .yt-chips, .yt-title, .yt-status, .yt-creator,
+.yt-creator button, .yt-comments div, .yt-back, .yt-play span, .yt-menu div { display: flex; align-items: center }
+.yt-top {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  gap: var(--yt-gap);
+  background: #fff;
+  padding: 10px var(--yt-gap);
+}
+.yt-top:has(.yt-menu[open]) { padding-bottom: 41px }
+.yt-menu summary, .yt-bell { position: relative; border-radius: 50% }
+.yt-menu summary:hover, .yt-bell:hover { background: #eee; box-shadow: 0 0 0 5px #eee }
+.yt-menu div { position: absolute; inset: auto var(--yt-gap) 6px; justify-content: space-evenly; font-size: .9em; font-weight: 600 }
+.yt-menu button { padding: 5px 0 }
+.yt-menu button:hover { color: #065fd4 }
+.yt-top .yt-wordmark { width: 86px; height: auto }
+.yt-top .yt-search {
+  flex: 1;
+  margin: 0 2cqw;
+  height: 31px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  overflow: hidden;
+  font-size: .94em;
+}
+.yt-search span:first-child { padding-left: 13px; color: #707070; flex: 1 }
+.yt-search span:last-child { background: #f8f8f8; padding: 0 13px; border-left: 1px solid #ccc; height: 100% }
+.yt-search:hover span:last-child { background: #eee }
+.yt-bell::after { content: ""; position: absolute; right: 0; top: 0; width: 6px; height: 6px; background: #f03; border: 1px solid white; border-radius: 50% }
+.yt-face { display: block; width: 27px; height: 27px; border-radius: 50%; overflow: hidden; flex: none; background: #eee }
+.yt-body { padding: 0 var(--yt-gap) 14px }
+.yt-chips { gap: 8px; overflow-x: auto; padding: 4px 2px; margin: 0 -2px 10px; scrollbar-width: none }
+.yt-chips button { padding: 6px 11px; font-size: .88em; font-weight: 650; border-radius: 7px; background: #f2f2f2; flex: none }
+.yt-chips button:hover, .yt-chips button:first-child { background: #0f0f0f; color: white }
+.yt-grid, .yt-shorts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--yt-gap) }
+.yt-video, .yt-short { display: block; width: 100% }
+.yt-video { align-self: start }
+.yt-frame { display: block; position: relative; overflow: hidden; aspect-ratio: 16/9; border-radius: 10px; background: #e6eaed }
+.yt-frame img { transition: transform .2s ease }
+.yt-video:hover img, .yt-short:hover img { transform: scale(1.04) }
+.yt-time { position: absolute; right: 5px; bottom: 5px; font-size: 11px; font-weight: 650; color: #fff; background: #000c; padding: 1px 4px; border-radius: 4px }
+.yt-alps, .yt-desk { position: absolute; color: white; text-shadow: 0 1px 8px #0008 }
+.yt-alps { top: 32%; left: 0; width: 100%; text-align: center; font: 800 4cqw/1 DM, sans-serif; letter-spacing: .14em }
+.yt-desk { left: 8%; top: 12%; font: italic 700 5cqw/.85 Georgia, serif; letter-spacing: -.05em }
+.yt-meta { display: flex; align-items: flex-start; gap: 8px; padding-top: 9px }
+.yt-copy, .yt-short { font-size: .88em; color: var(--yt-dim) }
+.yt-copy span, .yt-short > span:last-child { display: block; color: var(--yt-dim) }
+.yt-meta strong, .yt-short strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 1.14em;
+  line-height: 1.25;
+  color: #0f0f0f;
+  margin-bottom: 4px;
+  letter-spacing: -.02em;
+}
+.yt-block { border-top: 1px solid #e5e5e5; margin-top: 18px; padding-top: 14px }
+.yt-title { gap: 7px; font-size: 1.27em; font-weight: 750; margin-bottom: 11px; letter-spacing: -.035em }
+.yt-title .yt-shorts-mark { width: 18px; height: 22px }
+.yt-shorts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; align-items: start }
+.yt-short .yt-frame { aspect-ratio: 9/15; margin-bottom: 7px }
+.yt-status { gap: 6px; color: var(--yt-dim); font-size: .9em; margin: 14px 0 }
+.yt-status svg { width: 15px; color: #147361 }
+.yt-player { position: relative; aspect-ratio: 16/9; background: #111; color: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 10px }
+.yt-play { position: absolute; inset: 0 }
+.yt-play::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 65%, #000c) }
+.yt-play span { position: absolute; left: 3%; right: 3%; bottom: 8px; gap: 9px; z-index: 1; font-size: .85em; font-weight: 550; padding-top: 6px; border-top: 3px solid; border-image: linear-gradient(to right, #f03 97%, #ffffff80 97%) 1 }
+.yt-end { position: absolute; inset: 24% 8% auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5%; pointer-events: none }
+.yt-end button { position: relative; aspect-ratio: 16/9; border-radius: 6px; box-shadow: 0 2px 12px #0005; overflow: hidden; background: #111; pointer-events: auto }
+.yt-end button:hover { outline: 2px solid #fff }
+.yt-end strong { position: absolute; inset: 0 0 auto; padding: 6px; font-size: .92em; text-shadow: 0 1px 3px #000; background: linear-gradient(#0009, transparent) }
+.yt-creator { gap: 7px }
+.yt-creator > span:nth-child(2) { color: var(--yt-dim); font-size: .84em }
+.yt-creator strong { display: block; font-size: 1.18em; color: #0f0f0f }
+.yt-creator button, .yt-back { border-radius: 24px; padding: 7px 10px; gap: 6px; background: #f2f2f2; font-weight: 650; font-size: .9em }
+.yt-creator button:hover, .yt-back:hover { background: #e8e8e8 }
+.yt-creator .yt-subscribe { margin-right: auto; background: #0f0f0f; color: white }
+.yt-creator .yt-subscribe:hover { background: #292929 }
+.yt-subscribe[aria-pressed=false] span + span, .yt-subscribe[aria-pressed=true] span:first-child { display: none }
+.yt-creator button[aria-pressed=true] { color: #065fd4; background: #e5f1ff }
+.yt-comments { font-size: .95em; margin-top: 13px; background: #f5f5f5; border-radius: 10px; padding: 10px 12px }
+.yt-comments summary { gap: 6px }
+.yt-comments summary span { color: var(--yt-dim); margin-right: auto; font-weight: 500 }
+.yt-comments[open] summary svg { transform: rotate(180deg) }
+.yt-comments div { gap: 10px; margin-top: 12px }
+.yt-comments strong { display: block }
+.yt-list .yt-video { display: flex; align-items: center; gap: var(--yt-gap) }
+.yt-list .yt-video + .yt-video { margin-top: 12px }
+.yt-list .yt-frame { width: 38%; flex: none }
+.yt-list .yt-meta { padding-top: 0 }
+.yt-list .yt-face { display: none }
+.yt-back { margin: 14px auto 0 }
+
+@container (max-width: 400px) {
+  .yt-top { gap: 10px }
+  .yt-top .yt-wordmark { width: 74px }
+  .yt-top .yt-search { margin: 0; height: 27px; font-size: 11px }
+  .yt-search span:first-child { padding-left: 7px }
+  .yt-search span:last-child { padding: 0 5px }
+  .yt-top .yt-bell, .yt-meta .yt-face { display: none }
+  .yt-face { width: 22px; height: 22px }
+  .yt-time { font-size: 9px; right: 3px; bottom: 3px }
+  .yt-shorts { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .yt-short:last-child { display: none }
+  .yt-creator { gap: 4px }
+  .yt-creator button { padding: 6px }
+  .yt-creator button:not(.yt-subscribe) span { display: none }
+  .yt-creator > span:nth-child(2) { font-size: 10px }
+  .yt-frame { border-radius: 7px }
+  .yt-list .yt-frame { width: 40% }
+  .yt-end strong { font-size: 10px; padding: 4px }
+}

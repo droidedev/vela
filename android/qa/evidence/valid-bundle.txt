@@ -1,0 +1,31 @@
+App Bundle information
+------------
+Feature modules:
+	Feature module: base
+		File: assets/licenses/dmsans.txt
+		File: assets/licenses/ibmplexmono.txt
+		File: assets/licenses/pixelifysans.txt
+		File: assets/licenses/vela.txt
+		File: dex/classes.dex
+		File: res/drawable-nodpi-v4/app_facebook.png
+		File: res/drawable-nodpi-v4/app_instagram.png
+		File: res/drawable-nodpi-v4/app_reddit.png
+		File: res/drawable-nodpi-v4/app_tiktok.png
+		File: res/drawable-nodpi-v4/app_x.png
+		File: res/drawable-nodpi-v4/app_youtube.png
+		File: res/drawable-nodpi-v4/focus_day.png
+		File: res/drawable-nodpi-v4/focus_night.png
+		File: res/drawable-nodpi-v4/wordmark.png
+		File: res/drawable-nodpi-v4/wordmark_dark.png
+		File: res/font/dm.ttf
+		File: res/font/mono.ttf
+		File: res/font/pixel.ttf
+		File: res/mipmap-hdpi-v4/ic_launcher.png
+		File: res/mipmap-mdpi-v4/ic_launcher.png
+		File: res/mipmap-xhdpi-v4/ic_launcher.png
+		File: res/mipmap-xxhdpi-v4/ic_launcher.png
+		File: res/mipmap-xxxhdpi-v4/ic_launcher.png
+		File: res/xml/backup.xml
+		File: res/xml/focus_service.xml
+		File: root/META-INF/com/android/build/gradle/app-metadata.properties
+		File: root/META-INF/version-control-info.textproto

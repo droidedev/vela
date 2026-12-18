@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Saiba como a VELA para Android usa a Acessibilidade no aparelho, quais preferências guarda e como desativar os filtros ou apagar os dados.">
+  <title>Política de Privacidade · VELA para Android</title>
+  <style>
+    :root {
+      --paper: #f5f9fc;
+      --ink: #103951;
+      --muted: #435f70;
+      --link: #095e83;
+      --tint: #e0f2ff;
+      --line: #b7cfdd;
+      --accent: #23769d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0c202e;
+        --ink: #f2f8fc;
+        --muted: #b6d2e0;
+        --link: #91dbff;
+        --tint: #15354a;
+        --line: #34576d;
+        --accent: #69c9f3;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 0 clamp(1.125rem, 5vw, 2rem) 2rem;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.65 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--link); text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .skip { position: absolute; top: -10rem; padding: .5rem; background: var(--paper); }
+    .skip:focus { top: .75rem; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem;
+      padding: 2rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    header span, .date { color: var(--muted); font-size: .9375rem; }
+    h1 { margin: 2rem 0 .5rem; font-size: clamp(2rem, 6vw, 2.875rem); letter-spacing: -.04em; line-height: 1.12; }
+    h2 { margin: 2rem 0 .75rem; font-size: 1.375rem; line-height: 1.3; letter-spacing: -.015em; }
+    p, ul { margin: 0 0 1rem; }
+    ul { padding-inline-start: 1.25rem; }
+    li + li { margin-top: .75rem; }
+    .lead { padding: 1.125rem; margin-top: 1.5rem; background: var(--tint); border-left: .25rem solid var(--accent); }
+    footer { border-top: 1px solid var(--line); margin-top: 2rem; }
+    footer h2 { margin-top: 1.5rem; }
+    @media print {
+      body { color: black; background: white; padding: 0; font-size: 11pt; }
+      .skip { display: none; }
+      h1, h2 { break-after: avoid; }
+      a, .date, header span { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#politica">Ir para a política</a>
+  <header>
+    <svg role="img" aria-label="VELA" viewBox="0 0 31 8" width="93" height="24" fill="currentColor" shape-rendering="crispEdges">
+      <path d="M0 0h2v4h1v1h2V4h1V0h2v5H7v1H6v1H5v1H3V7H2V6H1V5H0Z"/>
+      <path d="M9 0h6v2h-4v1h3v2h-3v1h4v2H9Z"/>
+      <path d="M16 0h2v6h4v2h-6Z"/>
+      <path fill-rule="evenodd" d="M23 8V3h1V2h1V1h1V0h2v1h1v1h1v1h1v5h-2V6h-4v2Zm2-4h4V3h-1V2h-2v1h-1Z"/>
+    </svg>
+    <span>Android · versão 1.0.0</span>
+  </header>
+  <main id="politica" tabindex="-1">
+    <h1>Política de Privacidade</h1>
+    <p class="date">Atualizada em <time datetime="2026-12-16">16 de dezembro de 2026</time></p>
+    <p class="lead"><strong>A VELA para Android aplica os filtros no seu aparelho.</strong>
+      O app guarda suas escolhas e usa o conteúdo da tela apenas em memória, sem gravá-lo ou enviá-lo a terceiros.</p>
+
+    <h2>Quando a VELA tem acesso à tela?</h2>
+    <p>Para usar os filtros, você precisa aceitar o aviso na VELA e ativar o serviço
+      <strong>VELA · Modo Foco</strong> nas configurações de Acessibilidade do Android.
+      Se recusar, você ainda pode configurar suas preferências. Os filtros ficam inativos.</p>
+
+    <h2>O que o serviço lê e para quê?</h2>
+    <p>Com o Modo Foco em funcionamento, a VELA usa a API de acessibilidade do Android
+      (AccessibilityService) de duas maneiras.</p>
+    <ul>
+      <li><strong>Ao verificar a janela ativa,</strong> a VELA lê o identificador da janela e o do aplicativo
+        em primeiro plano. Isso permite retirar a cobertura quando você muda de app, inclusive ao abrir
+        um app sem filtros.</li>
+      <li><strong>Nos apps com filtros ativos,</strong> a VELA examina a estrutura da tela, o tipo, o estado
+        e a posição dos elementos, além de rótulos e textos curtos visíveis. Essas informações ajudam
+        a localizar áreas como uma aba de vídeos curtos ou uma lista de sugestões.</li>
+    </ul>
+    <p>Um texto visível pode incluir informações pessoais, como o nome de um perfil ou um trecho de mensagem.
+      A VELA ignora os elementos marcados pelo Android como senha e deixa de ler o texto de campos
+      identificados como editáveis.</p>
+    <p>Quando reconhece uma área escolhida, a VELA exibe uma camada visível que bloqueia toques nessa área.
+      Se aparecer o botão <strong>Voltar</strong>, tocar nele solicita ao Android que volte uma tela.
+      A VELA não navega por conta própria.</p>
+
+    <h2>O que fica guardado?</h2>
+    <p>As informações da tela são usadas temporariamente na memória do aparelho para reconhecer e cobrir
+      elementos. A VELA descarta o texto após a análise e mantém a identificação da janela e as posições
+      necessárias enquanto verifica a cobertura. O app não faz capturas de tela, gravações ou históricos
+      de uso.</p>
+    <p>A VELA guarda a escolha de consentimento, o estado do Modo Foco, os apps e filtros que você selecionou
+      e a preferência de tema. Esses ajustes ficam no armazenamento privado do app até você alterá-los,
+      limpar os dados ou desinstalar a VELA. O app está configurado para excluir os dados de backups
+      do Android e da transferência para outro aparelho.</p>
+
+    <h2>Com quem os dados são compartilhados?</h2>
+    <p>O app não envia o conteúdo da tela nem suas preferências para a equipe da VELA, outros apps ou terceiros.
+      A VELA funciona sem permissão
+      de internet, cadastro, publicidade ou ferramentas de análise de uso. Os aplicativos em que você
+      ativa os filtros continuam sujeitos às políticas de privacidade de cada serviço.</p>
+
+    <h2>Como pausar, retirar o acesso ou apagar os dados?</h2>
+    <ul>
+      <li><strong>Para pausar,</strong> desligue o Modo Foco na VELA. A análise da tela para e suas
+        escolhas ficam salvas. A permissão do Android continua ativa.</li>
+      <li><strong>Para retirar o acesso,</strong> abra Ajustes → Desconectar VELA no app ou abra as configurações
+        do Android, entre em Acessibilidade e desative <strong>VELA · Modo Foco</strong>. Em alguns
+        aparelhos, o serviço fica em Apps instalados.</li>
+      <li><strong>Para apagar as preferências,</strong> abra Configurações → Apps → VELA → Armazenamento
+        e selecione Limpar dados ou Limpar armazenamento. Desinstalar a VELA também apaga esses ajustes.
+        Os nomes dos menus podem variar conforme o aparelho.</li>
+    </ul>
+  </main>
+  <footer>
+    <h2>Contato de privacidade</h2>
+    <p>Para falar com quem desenvolve a VELA para Android, escreva para
+      <a href="mailto:droidedev@gmail.com">droidedev@gmail.com</a>. A opção <strong>Escrever para a VELA</strong>
+      abre seu aplicativo de e-mail apenas com o destinatário preenchido.
+      Se enviar um e-mail, receberemos seu endereço e a mensagem para responder à sua solicitação.
+      Evite incluir informações sensíveis ou imagens de conversas.</p>
+  </footer>
+</body>
+</html>

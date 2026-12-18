@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keyPath = System.getenv('VELA_UPLOAD_STORE')
+def keySecret = System.getenv('VELA_UPLOAD_PASSWORD')
+android {
+    namespace 'app.vela.focus'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.vela.focus'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        if (keyPath && keySecret) {
+            upload {
+                storeFile file(keyPath)
+                keyAlias 'vela-upload'
+                storePassword keySecret
+                keyPassword keySecret
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-dev'
+        }
+        release {
+            if (keyPath && keySecret) signingConfig signingConfigs.upload
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError true }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
