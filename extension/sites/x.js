@@ -1,6 +1,11 @@
 (() => {
-  const forYou = /^(?:for you|para você|para ti|für dich)$/i;
-  const suggestions = /^(?:who to follow|you might like|quem seguir|talvez você curta|talvez goste|wem folgen\??|wem du folgen könntest|das könnte dir gefallen)$/i;
+  const forYou = /^(?:for you|para você|para ti|para vos|für dich|per te|pour vous)$/i;
+  const suggestions = [
+    /^(?:who to follow|you might like|quem seguir|talvez você curta|talvez goste|wem folgen\??|wem du folgen könntest|das könnte dir gefallen)$/i,
+    /^(?:¿?a quién(?:es)? seguir\??|tal vez te guste|quizás? te guste|te podría gustar)$/i,
+    /^(?:chi seguire\??|(?:potrebbe|potrebbero) (?:piacerti|interessarti)|ti potrebbe piacere)$/i,
+    /^(?:qui suivre(?: \?|\?)?|suggestions(?: d['’]abonnement| de comptes)?|vous pourriez aimer|vous aimerez peut-être)$/i,
+  ];
   const cell = '[data-testid="cellInnerDiv"]';
 
   function selectedForYou(column) {
@@ -20,9 +25,9 @@
   function hideFollowCards(column, hide) {
     for (const item of column.querySelectorAll(cell)) {
       if (item.querySelector('article, [data-testid="tweet"]')) continue;
-      const heading = item.querySelector('h2, [role="heading"]');
+      const heading = item.querySelector('h2, [role="heading"]')?.textContent.trim().replace(/\s+/g, ' ');
       if (item.querySelector('[data-testid="UserCell"], a[href^="/i/connect_people"]') ||
-          (heading && suggestions.test(heading.textContent.trim()))) {
+          (heading && suggestions.some(pattern => pattern.test(heading)))) {
         hide(item);
       }
     }

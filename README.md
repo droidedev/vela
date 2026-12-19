@@ -2,7 +2,7 @@
 
 **navigate the internet freely.**
 
-VELA is an open source Chrome extension that lets you hide Reels, Shorts, feeds, and recommendations on six social networks. Choose what to hide on each site and keep your messages, searches, and subscriptions within reach.
+VELA is a Chrome extension that lets you hide Reels, Shorts, feeds, and recommendations on six social networks. Choose what to hide on each site and keep your messages, searches, and subscriptions within reach.
 
 **Free forever. No ads. We don’t collect your data.** All filtering happens in your browser.
 
@@ -31,6 +31,12 @@ VELA starts with three filters active on Instagram and five on YouTube. The othe
 
 Select the moon or sun icon to switch themes. In **Settings**, turn off **Show filters for this site** to open the full app list by default. You can also toggle **Animate landscape** or choose **Restore defaults**.
 
+## Language
+
+VELA follows Chrome’s interface language. In **Settings → Language**, choose Português (Brasil), English, Español, Italiano, Français or Deutsch. Select **Automatic** to follow Chrome again. VELA uses English when Chrome’s language is unsupported.
+
+Your choice stays in this Chrome profile and applies to the panel and blocked pages, including tabs that are already open. You can use a different language on each social network. VELA recognizes page labels independently of your language choice.
+
 ## The Focus Mode landscape
 
 The light on the lake changes with your device’s clock, even while the panel stays open. The landscape follows a fixed schedule regardless of which theme you use. VELA never asks for your location.
@@ -52,9 +58,9 @@ Animation is on by default and respects your system’s reduced motion preferenc
 
 VELA requests one Chrome API permission, `storage`. It saves your preferences in `chrome.storage.local`. On the HTTPS pages listed in the [manifest](extension/manifest.json), content scripts examine the page address and content to find and hide the sections you selected. The panel asks the content script in your active tab which site is open so it can show the right controls.
 
-VELA has no server, telemetry, or advertising. It never logs your browsing history or sends page content, browsing data, or settings to us or third parties. To inspect your installed copy, select **Open source → View source code**.
+VELA has no server, telemetry, or advertising. It never logs your browsing history or sends page content, browsing data, or settings to us or third parties. Select **About VELA** for a summary of how VELA handles your data.
 
-VELA changes what you see in Chrome. On blocked pages it covers the content and pauses playback, but the site may still load data in the background. In feeds and search results, VELA recognizes links, page elements, and some headings in English, Portuguese, and German. Changes in language, layout, or markup can cause filters to miss recommendations or hide an item by mistake. VELA leaves your account, the site’s recommendation algorithm, and native apps unchanged.
+VELA changes what you see in Chrome. On blocked pages it covers the content and pauses playback, but the site may still load data in the background. In feeds and search results, VELA recognizes links, page elements, and some headings in all six languages. Changes in language, layout, or markup can cause filters to miss recommendations or hide an item by mistake. VELA leaves your account, the site’s recommendation algorithm, and native apps unchanged.
 
 ## Try a local copy
 
@@ -73,7 +79,7 @@ To update an unpacked copy, replace the files in the same folder and click **Rel
 
 ## Development
 
-Chrome runs the code in `extension/` directly, with no build step. The catalog defines the available filters. The `content.js` script handles navigation and updates filters, and `sites/` contains one module per service. The panel and source viewer live in `popup/`.
+Chrome runs the code in `extension/` directly, with no build step. The catalog defines the filters, defaults and language choices. The `content.js` script handles navigation, filters and translated blocking dialogs. The `sites/` folder contains one module per service. The panel lives in `popup/`. The panel and manifest share the message catalogs in [`_locales/`](extension/_locales/).
 
 With Node.js 22 or later and npm installed, run these commands from the project root.
 
@@ -85,6 +91,8 @@ npm start
 ```
 
 The integration tests load the extension in a disposable profile and use simulated pages with network access disabled. To run a single suite, use a command such as `node tests/run.mjs instagram`. The optional `npm run test:public` check visits public YouTube and Instagram pages without signing in. Results can vary by region and consent prompts.
+
+Run `npm run screenshots` to check the localized manifest and render the store screenshots in all six languages. The [store guide](docs/chrome-store/listing-en.md) links to each description and pair of screenshots.
 
 ## Artwork and license
 

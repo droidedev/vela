@@ -1,22 +1,22 @@
-Check your Instagram messages and watch Stories with the home feed hidden. Browse your YouTube subscriptions without scrolling past Shorts. You choose what stays visible on each site.
+Read your Instagram messages and watch Stories with the home feed hidden. Browse your YouTube subscriptions without scrolling past Shorts. VELA lets you choose what to hide on each site in Chrome.
+
+VELA is free forever. We don’t collect your data. The extension has no ads, and you don’t need a VELA account or a subscription.
 
 What you can hide
 
-• Instagram and Facebook — Reels, suggested posts, and the home feed
-• YouTube — Shorts, related videos, and homepage recommendations
-• TikTok and X — the For You feed and suggested accounts
-• Reddit — r/popular, r/all, and community suggestions
+• Instagram — Reels, Explore, suggested posts and accounts, and the home feed
+• YouTube — Shorts, homepage recommendations, related videos, end screen thumbnails, and extra suggestions in search results
+• TikTok — For You, Explore, and suggested accounts
+• X — For You, trends, follow suggestions, and highlights in Explore
+• Facebook — Reels, suggestions, and posts in the home feed
+• Reddit — r/popular, r/all, suggested communities, and the home feed
 
 Getting started
 
-Filters for Instagram and YouTube are on by default. Click the VELA icon in Chrome to adjust individual filters or enable another site.
+Filters for Instagram and YouTube are on by default. Click the VELA icon to adjust a filter or enable another site. Turn off Focus Mode to pause all filters without losing your choices.
 
-Switch off Focus Mode to pause all filters. Turn it back on to restore your choices.
+VELA follows Chrome’s display language. In Settings, you can also choose English, Brazilian Portuguese, Spanish, Italian, French, or German.
 
 Your privacy
 
-All filtering happens in your browser. VELA checks the address and content of supported pages to find what you’ve chosen to hide. It saves only your settings in your local Chrome profile.
-
-We don’t collect or sell your data. VELA never logs your browsing history or sends your data to us or third parties.
-
-VELA is open source and free forever. No ads, no tracking, no subscriptions. You don’t need a VELA account.
+All filtering happens in your browser. VELA checks the address and content of supported pages to find what you’ve chosen to hide. Only your preferences are saved in your local Chrome profile. VELA never logs your browsing history or sends your data to us or anyone else.

@@ -1,0 +1,22 @@
+Lee tus mensajes y mira las historias de Instagram con el feed de inicio oculto. Consulta tus suscripciones de YouTube sin tener que pasar por los Shorts. Con VELA eliges qué ocultar en cada red social en Chrome.
+
+VELA es gratis para siempre. No recopilamos tus datos. La extensión no muestra anuncios ni requiere una cuenta de VELA o una suscripción.
+
+Qué puedes ocultar
+
+• Instagram — Reels, la sección Explorar, el feed de inicio y las sugerencias de publicaciones y cuentas
+• YouTube — Shorts, recomendaciones de inicio, vídeos relacionados, miniaturas al final de los vídeos y sugerencias adicionales en los resultados de búsqueda
+• TikTok — la sección Para ti, la pestaña Explorar y las cuentas sugeridas
+• X — la sección Para ti, las tendencias, las sugerencias de a quién seguir y lo más destacado de Explorar
+• Facebook — Reels, sugerencias y publicaciones del feed de inicio
+• Reddit — r/popular, r/all, las comunidades sugeridas y el feed de inicio
+
+Primeros pasos
+
+Los filtros de Instagram y YouTube vienen activados. Haz clic en el icono de VELA para ajustar un filtro o activar otra red. Desactiva el Modo de concentración para pausar todos los filtros sin perder tus preferencias.
+
+VELA usa el idioma de Chrome. En Configuración también puedes elegir entre español, portugués de Brasil, inglés, italiano, francés y alemán.
+
+Tu privacidad
+
+VELA analiza la dirección y el contenido de las páginas compatibles en tu navegador para identificar lo que quieres ocultar. Solo guarda tus preferencias en tu perfil local de Chrome. VELA no registra tu historial de navegación ni envía tus datos a nuestro equipo o a terceros.

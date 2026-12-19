@@ -1,73 +1,47 @@
-# VELA para Chrome · Ficha sugerida
+# VELA para Chrome · 0.1.4
 
-Esta é uma versão de referência em português. A [ficha da loja em inglês](listing-en.md) acompanha o [pacote 0.1.3](../../VELA-0.1.3.zip). Atualize o [item existente da VELA](https://chrome.google.com/webstore/devconsole/26fd2062-43f2-49bc-aed8-38d5a48814e4/fjlebeoedcoeigbfgjfoepkmklofiebb/edit/listing). O resumo vem do manifesto do pacote. A descrição completa fica no painel da loja.
+Use o [item existente da VELA](https://chrome.google.com/webstore/devconsole/26fd2062-43f2-49bc-aed8-38d5a48814e4/fjlebeoedcoeigbfgjfoepkmklofiebb/edit/listing) na categoria Redes sociais. Os seis idiomas fazem parte do mesmo pacote `VELA-0.1.4.zip`. A [ficha em inglês](listing-en.md) inclui justificativas de permissões e instruções para a equipe de revisão.
 
-## Resumo em português
+## Ficha da loja em seis idiomas
 
-Oculte Reels, Shorts e recomendações em seis redes sociais. Grátis para sempre. Sem anúncios. Não coletamos seus dados.
+1. Na seção **Pacote**, confira se o rascunho corresponde à versão 0.1.4. O Chrome lê o resumo de cada idioma no campo `extensionDescription` de `extension/_locales/<idioma>/messages.json`, indicado pelo [manifesto](../../extension/manifest.json).
+2. Em **Detalhes do app**, selecione um idioma, cole o conteúdo do arquivo de texto correspondente na descrição detalhada e carregue as duas capturas desse idioma na ordem abaixo. Use o mesmo [ícone de 128 × 128 px](icone-128.png) em toda a ficha.
+3. Salve o rascunho e confira cada idioma antes de enviar o item para análise. O seletor de idioma da extensão só altera a interface da VELA. Os textos e as imagens da loja são configurados no [painel do desenvolvedor](https://developer.chrome.com/docs/webstore/cws-dashboard-listing#localize-your-listing).
 
-## Descrição para a loja
+| Idioma | Código | Descrição para colar | Capturas de 1280 × 800 px | Política local |
+| --- | --- | --- | --- | --- |
+| Português do Brasil | `pt_BR` | [Texto](description-pt_BR.txt) | [1. Modo Foco](pt_BR/01-focus-mode.png) · [2. Filtros](pt_BR/02-filters.png) | [PT-BR](../../vela-privacidade/dist/index.html) |
+| Inglês | `en` | [Texto](description-en.txt) | [1. Focus Mode](en/01-focus-mode.png) · [2. Filters](en/02-filters.png) | [EN](../../vela-privacidade/dist/en/index.html) |
+| Espanhol | `es` | [Texto](description-es.txt) | [1. Modo de concentración](es/01-focus-mode.png) · [2. Filtros](es/02-filters.png) | [ES](../../vela-privacidade/dist/es/index.html) |
+| Italiano | `it` | [Texto](description-it.txt) | [1. Modalità concentrazione](it/01-focus-mode.png) · [2. Filtri](it/02-filters.png) | [IT](../../vela-privacidade/dist/it/index.html) |
+| Francês | `fr` | [Texto](description-fr.txt) | [1. Mode concentration](fr/01-focus-mode.png) · [2. Filtres](fr/02-filters.png) | [FR](../../vela-privacidade/dist/fr/index.html) |
+| Alemão | `de` | [Texto](description-de.txt) | [1. Fokusmodus](de/01-focus-mode.png) · [2. Filter](de/02-filters.png) | [DE](../../vela-privacidade/dist/de/index.html) |
 
-Confira suas mensagens e veja os Stories do Instagram mesmo com o feed oculto. No YouTube, navegue pelas suas inscrições sem passar pelos Shorts. Você escolhe o que aparece em cada rede social.
-
-O que você pode ocultar
-
-• Instagram e Facebook — Reels, publicações sugeridas e feed inicial
-• YouTube — Shorts, vídeos relacionados e recomendações da página inicial
-• TikTok e X — feed Para você e contas sugeridas
-• Reddit — r/popular, r/all e sugestões de comunidades
-
-Como começar
-
-Os filtros do Instagram e do YouTube vêm ativados. Clique no ícone da VELA no Chrome para ajustar cada filtro ou ativar outra rede. Desligue o Modo foco para pausar todos os filtros sem perder suas escolhas.
-
-Sua privacidade
-
-A VELA aplica os filtros no seu navegador. Ela analisa o endereço e o conteúdo das páginas compatíveis para encontrar o que você decidiu ocultar. Só as suas preferências ficam salvas no perfil local do Chrome.
-
-Não coletamos nem vendemos seus dados. A VELA não guarda seu histórico de navegação nem envia seus dados para nós ou para terceiros.
-
-A VELA tem código aberto e é grátis para sempre. Sem anúncios, rastreamento ou assinatura. Você não precisa criar uma conta na VELA.
-
-## Imagens
-
-Para a ficha em português do Brasil, use [ícone](icone-128.png), [captura 1](01-modo-foco.png) e [captura 2](02-filtros.png). A [documentação da loja](https://developer.chrome.com/docs/webstore/cws-dashboard-listing) detalha os campos.
-
-## Privacidade
+## Privacidade e permissões
 
 ### Finalidade única
 
-Permitir que a pessoa oculte, por site, seções de recomendação, feeds e vídeos curtos que não quer ver nas redes sociais compatíveis.
+A VELA permite que a pessoa escolha quais feeds, recomendações e vídeos curtos ocultar em cada rede social compatível no Chrome.
 
-### Justificativa de storage
+### Armazenamento local
 
-O chrome.storage.local mantém o estado do Modo foco, as escolhas de filtros de cada site e as preferências de interface neste navegador entre sessões.
+A VELA usa `chrome.storage.local` para manter as preferências entre sessões. Isso inclui os filtros de cada site, o Modo Foco, o idioma, o tema, a animação e a abertura automática dos controles do site atual. As preferências ficam no perfil local do Chrome.
 
-### Justificativa de acesso aos sites
+### Acesso aos sites
 
-Os scripts de conteúdo precisam acessar as páginas compatíveis do Instagram, YouTube, TikTok, X (incluindo Twitter), Facebook e Reddit para reconhecer a seção aberta, ocultar elementos selecionados e pausar a mídia coberta pela extensão. Eles acompanham mudanças na página para aplicar os filtros a itens que aparecem durante a navegação. O painel pode identificar a rede aberta para mostrar seus controles.
+Os scripts de conteúdo consultam o endereço, a estrutura, os textos e os links das páginas compatíveis do Instagram, YouTube, TikTok, X (incluindo Twitter), Facebook e Reddit. Assim a VELA reconhece as seções selecionadas, oculta novos itens à medida que a página muda e pausa a reprodução em áreas bloqueadas. O painel pode perguntar ao script da aba ativa qual rede está aberta para exibir os controles correspondentes.
 
-### Código remoto
+### Processamento de dados
 
-Todo o código executado pela versão 0.1.3 está incluído no ZIP.
+O processamento ocorre no navegador. A VELA não coleta dados pessoais, não grava o histórico de navegação e não envia conteúdo das páginas, dados de navegação ou preferências para nós ou para terceiros. Todo o código e todas as traduções da extensão estão no pacote.
 
-### Dados e política
+Os seis textos da política estão preparados em [vela-privacidade/dist](../../vela-privacidade/dist/). A publicação desse diretório é separada do envio da extensão. Antes do envio, confira se a [página pública da política](https://vela-privacidade.balmy-hill-6634.chatgpt.site/) mostra a versão 0.1.4 e se os links para os outros cinco idiomas funcionam. Use esse endereço no campo **URL da política de privacidade**.
 
-Revise as definições do formulário para conteúdo de sites e atividade de navegação. A extensão processa localmente a URL da página compatível, elementos, textos, links e eventos de mídia para aplicar os filtros. Não grava um histórico nem transmite esses dados ao desenvolvedor ou a terceiros. Armazena localmente as preferências de uso.
+Revise as declarações sobre o acesso local a conteúdo de sites conforme as [orientações de privacidade](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy) e a [FAQ sobre dados locais](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq).
 
-No campo **URL da política de privacidade**, informe [https://vela-privacidade.balmy-hill-6634.chatgpt.site/](https://vela-privacidade.balmy-hill-6634.chatgpt.site/).
+## Verificação antes do envio
 
-O [texto da versão 0.1.2](privacidade.html) está publicado em uma [página independente](../../vela-privacidade/dist/index.html). Use o campo de contato do desenvolvedor para um e-mail que você acompanha. Confirme as declarações do formulário de acordo com a versão que estiver enviando. Consulte as [orientações de privacidade](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy) e a [FAQ de dados locais](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq).
-
-## Instruções sugeridas para o revisor
-
-1. Abra uma nova aba do Chrome e clique no ícone da VELA no menu Extensões. Na configuração inicial, o Modo foco está ativo e há oito filtros ligados em dois sites.
-2. Acesse https://www.youtube.com/shorts/ e verifique se a VELA cobre a área bloqueada. Aceite ou recuse o aviso de cookies do site se aparecer.
-3. Clique no ícone da VELA. Nos controles do YouTube, desative o filtro Shorts. A tela de bloqueio deve desaparecer. Ative novamente o filtro para comparar.
-4. Clique em Aplicativos para voltar à lista. Desligue e religue o Modo foco e verifique se os filtros individuais foram preservados.
-
-A VELA não exige cadastro. Alguns sites podem pedir acesso a uma conta própria para exibir determinadas áreas.
-
-## Distribuição
-
-Escolha **Public** para que a VELA apareça nas buscas ou **Unlisted** para distribuí-la a quem tiver o link. Defina os países desejados. Em **Submit for review**, confira se quer publicar automaticamente após aprovação ou fazer a publicação manualmente. Consulte o [guia de envio](https://developer.chrome.com/docs/webstore/publish) e as [opções de visibilidade](https://developer.chrome.com/docs/webstore/cws-dashboard-distribution).
+- Abra a VELA em uma nova aba. Em uma instalação sem preferências salvas, o Modo Foco começa com oito filtros ativos no Instagram e no YouTube.
+- Em **Configurações**, selecione um idioma diferente do usado pelo Chrome. Confira os filtros, os botões e as mensagens de bloqueio. Reabra o painel para verificar se a escolha foi salva. Volte a **Automático** para seguir o idioma do navegador. A VELA usa inglês quando o idioma do Chrome não é compatível.
+- Acesse [YouTube Shorts](https://www.youtube.com/shorts/). Desative e reative o filtro de Shorts para verificar se a tela de bloqueio desaparece e volta. Pause e retome o Modo Foco para confirmar que as escolhas foram preservadas.
+- Confira a distribuição gratuita e pública nas regiões desejadas e a opção de publicação automática ou manual após a aprovação. Consulte o [guia de envio](https://developer.chrome.com/docs/webstore/publish) e as [opções de visibilidade](https://developer.chrome.com/docs/webstore/cws-dashboard-distribution).

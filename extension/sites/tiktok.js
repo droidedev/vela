@@ -1,6 +1,7 @@
 (() => {
   const home = /^\/(?:foryou\/?)?$/i;
   const explore = /^\/explore(?:\/|$)/i;
+  const suggested = /^(?:contas sugeridas|suggested accounts|vorgeschlagene konten|cuentas (?:sugeridas|recomendadas)|account (?:suggeriti|consigliati)|comptes (?:suggérés|recommandés))$/i;
   VELA.register('tiktok', {
     rules: {
       forYou: `
@@ -24,7 +25,7 @@
         ':is(aside, nav, [data-e2e="nav-bar"]) :is(h2,h3,[role="heading"],p)'
       );
       for (const label of labels) {
-        if (!/^(?:contas sugeridas|suggested accounts|vorgeschlagene konten)$/i.test(label.textContent.trim())) continue;
+        if (!suggested.test(label.textContent.trim().replace(/\s+/g, ' '))) continue;
         const section = label.closest('section') || label.parentElement;
         if (section.querySelector('a[href^="/@"]') &&
             !section.querySelector('a[href="/following"], [data-e2e="following-accounts"]')) {

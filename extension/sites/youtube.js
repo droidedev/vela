@@ -23,6 +23,13 @@
     /^(?:para você|as pessoas também (?:assistiram|pesquisaram|pesquisam)|relacionad[ao]s? à sua pesquisa|pesquisas relacionadas|novidades para você|assistidos anteriormente|explorar mais)(?=\s|$|:)/i,
     /^(?:for you|people also (?:watched|search for)|related to your search|previously watched|new for you|channels new to you|explore more|searches related to|results for similar searches|from related searches)\b/i,
     /^(?:für dich|ähnliche suchanfragen|andere (?:nutzer )?(?:sahen auch|suchten auch nach|interessierten sich auch für)|neu für dich|bereits angesehen|mehr entdecken)\b/i,
+    /^(?:para ti|relacionad[oa]s? con tu búsqueda|búsquedas relacionadas|novedades para ti|vistos anteriormente|explorar más)(?=$|\s*:)/i,
+    /^(?:(?:otras personas|otros usuarios|los usuarios) también (?:vieron|han visto|buscan|buscaron)|la gente también busca)(?=$|\s*:)/i,
+    /^(?:per te|correlat[oaie] alla tua ricerca|ricerche correlate|novità per te|guardati in precedenza|già guardati|esplora altro)(?=$|\s*:)/i,
+    /^(?:gli utenti|altri utenti|le persone|altri) hanno (?:guardato|visto|cercato) anche(?=$|\s*:)/i,
+    /^(?:pour vous|(?:en lien|en rapport) avec votre recherche|recherches associées|nouveautés pour vous|déjà regardées?|explorer plus)(?=$|\s*:)/i,
+    /^(?:les (?:internautes|utilisateurs)|d['’]autres (?:personnes|utilisateurs|internautes)) ont (?:aussi|également) regardé(?=$|\s*:)/i,
+    /^les internautes recherchent (?:aussi|également)(?=$|\s*:)/i,
   ];
 
   globalThis.VELA.register('youtube', {

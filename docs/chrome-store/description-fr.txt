@@ -1,0 +1,22 @@
+Lisez vos messages et regardez les stories Instagram même si vous masquez le fil d’actualité. Sur YouTube, retrouvez vos abonnements sans faire défiler les Shorts. Avec VELA, vous choisissez ce que vous souhaitez masquer sur chaque réseau social dans Chrome.
+
+VELA est gratuite et le restera toujours. Nous ne collectons pas vos données. L’extension n’affiche aucune publicité et ne nécessite ni compte VELA ni abonnement.
+
+Ce que vous pouvez masquer
+
+• Instagram — les Reels, l’onglet Explorer, le fil d’actualité et les suggestions de publications et de comptes
+• YouTube — les Shorts, les recommandations sur la page d’accueil, les vidéos similaires, les miniatures en fin de vidéo et les suggestions dans les résultats de recherche
+• TikTok — le fil Pour toi, l’onglet Explorer et les comptes suggérés
+• X — le fil Pour vous, les tendances, les suggestions de comptes à suivre et les contenus à la une dans Explorer
+• Facebook — les Reels, les suggestions et les publications du fil d’actualité
+• Reddit — r/popular, r/all, les communautés suggérées et le fil d’accueil
+
+Premiers pas
+
+Les filtres pour Instagram et YouTube sont activés par défaut. Cliquez sur l’icône de VELA pour ajuster un filtre ou activer un autre réseau. Désactivez le Mode concentration pour suspendre tous les filtres sans perdre vos réglages.
+
+VELA utilise la langue de Chrome. Dans les Paramètres, vous pouvez aussi choisir le français, le portugais du Brésil, l’anglais, l’espagnol, l’italien ou l’allemand.
+
+Votre vie privée
+
+VELA analyse l’adresse et le contenu des pages compatibles dans votre navigateur pour repérer les éléments à masquer. Seules vos préférences sont enregistrées dans votre profil Chrome local. VELA ne conserve aucun historique de navigation et ne transmet vos données ni à notre équipe ni à des tiers.

@@ -6,7 +6,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const boatMotion = popup => popup.locator('#scene .boat').evaluate(el => getComputedStyle(el).animationName);
 
 async function checkEnglishPopup(popup) {
-  const home = popup.url();
+  await popup.locator('#scene').waitFor();
   assert.equal(await popup.locator('html').getAttribute('lang'), 'en');
   await popup.getByRole('switch', { name: 'Focus Mode', checked: true }).waitFor();
   assert.equal(await popup.locator('#summary').textContent(), '8 active filters across 2 apps');
@@ -23,14 +23,12 @@ async function checkEnglishPopup(popup) {
     await popup.getByRole('button', { name: 'Apps', exact: true }).click();
   }
 
-  await popup.getByRole('button', { name: /^Open source/ }).click();
-  const link = popup.getByRole('link', { name: /^View source code/ });
-  const href = await link.getAttribute('href');
-  await popup.goto(new URL(href, home).href);
-  assert.equal(await popup.locator('html').getAttribute('lang'), 'en');
-  assert.equal(await popup.locator('h1').textContent(), 'Source code');
-  await popup.getByRole('navigation', { name: 'Files' }).getByRole('link', { name: 'manifest.json' }).waitFor();
-  await popup.goto(home);
+  await popup.getByRole('button', { name: /^About VELA/ }).click();
+  const about = await popup.locator('#view').innerText();
+  assert.match(about, /Free forever/);
+  assert.match(about, /We don’t collect your data/);
+  assert.doesNotMatch(about, /open[ -]source|source code/i);
+  await popup.click('#back');
 }
 
 async function checkLandscape(url) {

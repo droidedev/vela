@@ -2,9 +2,10 @@
   const postSelector = 'article, [role="article"]';
   const protectedContent = `
     [role="dialog"], [role="search"], [role="listbox"], [role="log"],
-    [contenteditable="true"], [aria-label="Stories" i], [aria-label="Histórias" i]
+    [contenteditable="true"], [aria-label="Stories" i], [aria-label="Histórias" i],
+    [aria-label="Historias" i], [aria-label="Storie" i], [aria-label="Histoires" i]
   `;
-  const reelIcon = 'svg:is([aria-label="Reel" i], [aria-label="Reels" i], [aria-label="Clip" i])';
+  const reelIcon = 'svg:is([aria-label="Reel" i], [aria-label="Reels" i], [aria-label="Réel" i], [aria-label="Réels" i], [aria-label="Clip" i])';
   const excluded = /^\/(?:direct|stories|accounts)(?:\/|$)/i;
   const labels = ':is(main, [role="main"], article, [role="article"], aside) :is(header, h2, h3, [role="heading"], span, div[dir="auto"])';
 
@@ -69,7 +70,11 @@
     /^(?:(?:sugest(?:ão|ões)|sugerid[oa]s?) para (?:você|ti)|(?:publicaç(?:ão|ões)|posts?|contas?) sugerid[oa]s?)$/i,
     /^(?:suggested (?:for you|posts?|accounts)|recommended for you)$/i,
     /^(?:vorschläge für dich|für dich vorgeschlagen|vorgeschlagene beiträge|empfehlungen für dich)$/i,
+    /^(?:(?:sugerencias?|(?:sugerid|recomendad)[oa]s?|recomendaciones) para (?:ti|vos)|(?:publicaciones|cuentas) sugeridas)$/i,
+    /^(?:(?:suggerimenti|suggerit[oaie]|consigliat[oaie]) per te|(?:post|account) suggeriti)$/i,
+    /^(?:(?:suggestions?|suggérée?s?|recommandée?s?) pour (?:vous|toi)|publications suggérées|comptes suggérés)$/i,
     /^(?:because you follow|porque (?:você segue|segues)|weil du .+ folgst)\b/i,
+    /^(?:porque sigues a|perché segui|parce que (?:vous suivez|tu suis))\s+\S/i,
   ];
 
   // Find the smallest box containing the heading and the account list.
@@ -80,7 +85,7 @@
       const profile = box.querySelector('a[href^="/"]:not([href^="/explore/"])');
       if ((profile && (label.compareDocumentPosition(profile) & Node.DOCUMENT_POSITION_FOLLOWING)) ||
           [...box.querySelectorAll('button, [role="button"]')].some(
-            button => /^(?:follow|seguir|folgen)$/i.test(button.textContent.trim())
+            button => /^(?:follow|seguir|folgen|segui|suivre|s['’]abonner)$/i.test(button.textContent.trim())
           )) {
         hide(box);
         return;
@@ -116,12 +121,15 @@
     rules: {
       reels: `
         a:is([href="/reels/"], [href="/reels"], [href^="/reels/?"], [href^="/reels?"]),
-        :is(nav, [role="navigation"]) :is(a, button, [role="link"], [role="button"]):has(svg[aria-label="Reels" i])
+        :is(nav, [role="navigation"]) :is(a, button, [role="link"], [role="button"]):has(
+          svg:is([aria-label="Reels" i], [aria-label="Réels" i])
+        )
       `,
       explore: `
         a:is([href="/explore/"], [href="/explore"], [href^="/explore/?"], [href^="/explore?"]),
         :is(nav, [role="navigation"]) :is(a, button, [role="link"], [role="button"]):has(
-          svg:is([aria-label="Explore" i], [aria-label="Explorar" i], [aria-label="Entdecken" i])
+          svg:is([aria-label="Explore" i], [aria-label="Explorar" i], [aria-label="Entdecken" i],
+            [aria-label="Esplora" i], [aria-label="Explorer" i], [aria-label="Découvrir" i])
         )
       `
     },

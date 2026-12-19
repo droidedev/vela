@@ -1,6 +1,46 @@
 // Runs in Chrome's isolated world, only on the site matched by the manifest.
 (() => {
-  const { sites, defaults } = VELA;
+  const { sites, defaults, languageFor } = VELA;
+  // Keep the dialog available synchronously at document_start. No network
+  // calls or web-accessible locale files are needed on the visited site.
+  const dialogs = {
+    en: {
+      reels: 'Reels hidden', explore: 'Explore hidden', shorts: 'Shorts hidden',
+      forYou: 'For You hidden', popular: 'Popular and All hidden',
+      help: 'To view this page, open VELA and adjust your {site} filters.',
+      home: 'Home', messages: 'Messages', subscriptions: 'Subscriptions', following: 'Following',
+    },
+    'pt-BR': {
+      reels: 'Reels ocultos', explore: 'Aba Explorar oculta', shorts: 'Shorts ocultos',
+      forYou: 'Feed Para você oculto', popular: 'Popular e Tudo ocultos',
+      help: 'Para ver esta página, abra a VELA e ajuste os filtros do {site}.',
+      home: 'Início', messages: 'Mensagens', subscriptions: 'Inscrições', following: 'Seguindo',
+    },
+    es: {
+      reels: 'Reels ocultos', explore: 'Pestaña Explorar oculta', shorts: 'Shorts ocultos',
+      forYou: 'Sección Para ti oculta', popular: 'Popular y Todo ocultos',
+      help: 'Para ver esta página, abre VELA y ajusta los filtros de {site}.',
+      home: 'Inicio', messages: 'Mensajes', subscriptions: 'Suscripciones', following: 'Siguiendo',
+    },
+    it: {
+      reels: 'Reel nascosti', explore: 'Scheda Esplora nascosta', shorts: 'Shorts nascosti',
+      forYou: 'Sezione Per te nascosta', popular: 'Popolari e Tutto nascosti',
+      help: 'Per vedere questa pagina, apri VELA e modifica i filtri di {site}.',
+      home: 'Home', messages: 'Messaggi', subscriptions: 'Iscrizioni', following: 'Seguiti',
+    },
+    fr: {
+      reels: 'Reels masqués', explore: 'Onglet Explorer masqué', shorts: 'Shorts masqués',
+      forYou: 'Fil Pour toi masqué', popular: 'Populaires et Tout masqués',
+      help: 'Pour voir cette page, ouvrez VELA et ajustez les filtres pour {site}.',
+      home: 'Accueil', messages: 'Messages', subscriptions: 'Abonnements', following: 'Abonnements',
+    },
+    de: {
+      reels: 'Reels ausgeblendet', explore: '„Entdecken“ ausgeblendet', shorts: 'Shorts ausgeblendet',
+      forYou: '„Für dich“ ausgeblendet', popular: '„Beliebt“ und „Alle“ ausgeblendet',
+      help: 'Öffne VELA und passe die Filter für {site} an, um diese Seite zu sehen.',
+      home: 'Startseite', messages: 'Nachrichten', subscriptions: 'Abos', following: 'Folge ich',
+    },
+  };
   const marker = 'data-vela-hidden';
   const marked = '[' + marker + ']';
   const baseStyle = marked + ' { display:none !important }';
@@ -22,11 +62,12 @@
       background:${dark ? '#0c2332' : '#f7fafc'} !important;
     }`;
 
-  function createBlock(site, reason) {
+  function createBlock(site, reason, language) {
+    const labels = dialogs[language];
     const dialog = document.createElement('dialog');
     dialog.id = 'vela-blocked';
-    dialog.lang = 'en';
-    const heading = site.filters[reason][0] + ' hidden';
+    dialog.lang = language;
+    const heading = labels[reason];
     dialog.setAttribute('aria-label', 'VELA · ' + heading);
     dialog.addEventListener('cancel', event => event.preventDefault());
     const container = document.createElement('div');
@@ -64,11 +105,11 @@
       logo.append(image);
     }
     add('h1', heading);
-    add('p', 'To view this page, open VELA and adjust your ' + site.name + ' filters.');
+    add('p', labels.help.replace('{site}', site.name));
     const nav = add('nav', '');
-    for (const [title, path] of site.exits) {
+    for (const [title, path] of Object.entries(site.exits)) {
       const link = document.createElement('a');
-      link.textContent = title;
+      link.textContent = labels[title];
       link.href = new URL(path, location.origin).href;
       nav.append(link);
     }
@@ -105,14 +146,15 @@
     }
 
     function showBlock(next) {
-      if (overlay && (reason !== next || !overlay.isConnected || !overlay.open)) {
+      const language = next && languageFor(settings.language);
+      if (overlay && (reason !== next || overlay.lang !== language || !overlay.isConnected || !overlay.open)) {
         overlay.close();
         overlay.remove();
         overlay = null;
       }
       reason = next;
       if (reason && !overlay && document.documentElement) {
-        overlay = createBlock(site, reason);
+        overlay = createBlock(site, reason, language);
         document.documentElement.append(overlay);
         overlay.showModal();
       }
@@ -215,7 +257,7 @@
       if (area !== 'local' || !settings) return;
       let relevant = false;
       for (const [key, change] of Object.entries(changes)) {
-        if (key === 'enabled' || key === 'dark' || key === id || key.startsWith(id + '.')) {
+        if (key === 'language' || key === 'enabled' || key === 'dark' || key === id || key.startsWith(id + '.')) {
           settings[key] = change.newValue ?? defaults[key];
           relevant = true;
         }

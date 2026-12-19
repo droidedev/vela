@@ -1,0 +1,22 @@
+Lies deine Instagram-Nachrichten und schau dir Storys an, auch wenn du den Startseitenfeed ausblendest. Auf YouTube kannst du deine Abos durchsehen, ohne an Shorts vorbeiscrollen zu müssen. Mit VELA entscheidest du für jedes soziale Netzwerk in Chrome, was du ausblenden möchtest.
+
+VELA bleibt für immer kostenlos. Wir erheben keine Daten über dich. Die Erweiterung zeigt keine Werbung und du brauchst weder ein VELA-Konto noch ein Abo.
+
+Was du ausblenden kannst
+
+• Instagram — Reels, den Bereich „Entdecken“, vorgeschlagene Beiträge und Konten sowie den Startseitenfeed
+• YouTube — Shorts, Empfehlungen auf der Startseite, ähnliche Videos, Vorschaubilder am Videoende und zusätzliche Vorschläge in den Suchergebnissen
+• TikTok — den „Für dich“-Feed, den Bereich „Entdecken“ und vorgeschlagene Konten
+• X — den „Für dich“-Feed, Trends, vorgeschlagene Accounts und Highlights im Bereich „Entdecken“
+• Facebook — Reels, Vorschläge und Beiträge auf der Startseite
+• Reddit — r/popular, r/all, vorgeschlagene Communitys und den Startseitenfeed
+
+Erste Schritte
+
+Die Filter für Instagram und YouTube sind standardmäßig aktiv. Klicke auf das VELA-Symbol, um einzelne Filter anzupassen oder ein weiteres Netzwerk zu aktivieren. Wenn du den Fokusmodus ausschaltest, pausieren alle Filter. Deine Auswahl bleibt gespeichert.
+
+VELA übernimmt die Sprache von Chrome. In den Einstellungen kannst du auch Deutsch, brasilianisches Portugiesisch, Englisch, Spanisch, Italienisch oder Französisch auswählen.
+
+Deine Privatsphäre
+
+VELA prüft die Adresse und den Inhalt unterstützter Seiten direkt im Browser, um die ausgewählten Elemente auszublenden. Nur deine Einstellungen werden lokal in deinem Chrome-Profil gespeichert. VELA zeichnet deinen Browserverlauf nicht auf und übermittelt deine Daten weder an uns noch an Dritte.

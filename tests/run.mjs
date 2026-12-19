@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const extension = resolve(fileURLToPath(new URL('../extension/', import.meta.url)));
-const suites = ['instagram', 'youtube', 'social', 'extra'];
+const suites = ['instagram', 'youtube', 'social', 'extra', 'site-languages', 'localization'];
 const requested = process.argv.slice(2).map(file => basename(file, '.mjs'));
 for (const name of requested) assert(suites.includes(name), 'Unknown test suite: ' + name);
 
@@ -15,6 +15,7 @@ const context = await chromium.launchPersistentContext('', {
   channel: 'chromium',
   chromiumSandbox: true,
   headless: true,
+  locale: 'en-US',
   args: [
     '--disable-extensions-except=' + extension,
     '--load-extension=' + extension,

@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '..');
 const site = path.join(root, 'vela-site', 'dist');
 const extension = path.join(root, 'extension');
 const archive = 'VELA-' + require('../extension/manifest.json').version + '.zip';
-const pages = ['index.html', 'donate.html', 'source.html', 'manifesto.html'];
+const pages = ['index.html', 'donate.html', 'manifesto.html'];
 const filterCounts = { instagram: 4, youtube: 5, tiktok: 3, x: 4, facebook: 3, reddit: 3 };
 const types = {
   html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css',
@@ -64,7 +64,11 @@ async function main() {
       const [item] = await Promise.all([page.waitForEvent('download'), $(selector).click()]);
       assert.equal(item.suggestedFilename(), archive);
       assert.equal(await item.failure(), null);
-      assert(fs.readFileSync(await item.path()).equals(fs.readFileSync(path.join(root, archive))), 'ZIP differs from build');
+      const downloaded = fs.readFileSync(await item.path());
+      assert(downloaded.equals(build.get('/' + archive)), 'Downloaded ZIP differs from the site bundle');
+      // The local release archive is ignored by Git and absent in a fresh clone.
+      const release = path.join(root, archive);
+      if (fs.existsSync(release)) assert(downloaded.equals(fs.readFileSync(release)), 'ZIP differs from build');
     }
     async function test(name, fn) {
       try {
@@ -317,7 +321,7 @@ async function main() {
       await checkFilters('facebook', [0, 1, 2]);
     });
 
-    await test('Manifesto follows FAQ on every page and links to the demo and source', async () => {
+    await test('Manifesto follows FAQ on every page and links to the demo', async () => {
       for (const file of pages) {
         await open(file);
         const link = $('#nav a[href$="#faq"] + a[href="manifesto.html"]');
@@ -330,10 +334,6 @@ async function main() {
       await $('main a[href="index.html#features"]').first().click();
       await page.waitForURL('**/index.html#features');
       assert(await $('#example').isVisible());
-      await open('manifesto.html');
-      await $('main a[href="source.html"]').first().click();
-      await page.waitForURL('**/source.html');
-      assert(await $('#files').isVisible());
     });
 
     await test('FAQ answers and installation shortcut', async () => {
@@ -355,38 +355,42 @@ async function main() {
       await $('#install').waitFor({ state: 'hidden' });
     });
 
-    await test('Donation notice, sharing and source navigation', async () => {
+    await test('Donation notice, sharing and demo navigation', async () => {
       await open();
       await $('.top a.donate').click();
       await page.waitForURL('**/donate.html');
       assert.match(await $('.notice').innerText(), /coming soon/i);
       await $('a[href="#help"]').click();
       await $('[data-share]').click();
-      assert.match(await page.evaluate(() => window.copiedText), /VELA/);
+      const message = await page.evaluate(() => window.copiedText);
+      assert.match(message, /VELA/);
+      assert.match(message, /free forever/i);
+      assert.match(message, /doesn’t collect your data/i);
       assert.match(await $('#help .feedback').innerText(), /copied/i);
-      await $('#help a[href="source.html"]').click();
-      await page.waitForURL('**/source.html');
+      await $('#help a[href="index.html#features"]').click();
+      await page.waitForURL('**/index.html#features');
     });
 
-    await test('All extension source files, deep links, copying, download and MIT license', async () => {
-      await open('source.html');
-      await download('main a[download]');
-      const names = files(extension).filter(name => /\.(svg|html|js|css|json|txt)$/.test(name));
-      assert.deepEqual((await $('#files a').allTextContents()).sort(), names.sort());
-      for (const name of names) {
-        await $('#files a[href="#' + name + '"]').click();
-        await page.waitForFunction(n => document.querySelector('#filename').textContent === n, name);
-        assert.equal(await $('#files [aria-current]').textContent(), name);
-        const expected = fs.readFileSync(path.join(extension, name), 'utf8');
-        assert((await $('pre code').textContent()) === expected, 'Source differs: ' + name);
+    await test('Privacy, supported languages and current download across the site', async () => {
+      for (const file of pages) {
+        await open(file);
+        assert.doesNotMatch(await $('body').textContent(), /open[ -]source|source code/i);
+        const description = await $('meta[name="description"]').getAttribute('content');
+        assert.match(description, /free forever/i);
+        assert.match(description, /don’t collect your data/i);
+        assert.equal(await $('#install a[download]').getAttribute('href'), archive);
+        assert.match(await $('#install').textContent(), /Settings → Language/);
+        await $('#nav a[href$="#privacy"]').click();
+        await page.waitForURL('**/index.html#privacy');
+        assert.match(await $('#privacy').innerText(), /don’t collect your data/i);
       }
-      await page.reload();
-      assert.equal(await $('#filename').textContent(), names.at(-1));
-      await $('#copy-code').click();
-      assert.equal(await page.evaluate(() => window.copiedText), await $('pre code').textContent());
-      await $('main a[href="LICENSE.txt"]').click();
-      await page.waitForURL('**/LICENSE.txt');
-      assert.match(await $('body').textContent(), /MIT License/i);
+      const answer = await $('#faq details:has-text("change the language") p').textContent();
+      for (const language of ['Brazilian Portuguese', 'English', 'Spanish', 'Italian', 'French', 'German']) {
+        assert(answer.includes(language), language);
+      }
+      assert.match(answer, /automatically/);
+      assert.match(answer, /Settings → Language/);
+      assert(build.get('/LICENSE.txt').equals(fs.readFileSync(path.join(extension, 'LICENSE.txt'))));
     });
 
     await test('Mobile menu and navigation', async () => {
@@ -403,8 +407,9 @@ async function main() {
       await page.waitForURL('**/index.html#faq');
       assert(!await $('#nav').isVisible());
       await $('.menu').click();
-      await $('#nav a[href="source.html"]').click();
-      await page.waitForURL('**/source.html');
+      await $('#nav a[href="#privacy"]').click();
+      await page.waitForURL('**/index.html#privacy');
+      assert(!await $('#nav').isVisible());
       await $('.top .brand').click();
       await page.waitForURL('**/index.html');
       await $('.menu').click();
@@ -475,7 +480,7 @@ async function main() {
       }
     });
 
-    await test('Footer dialog links on all four pages', async () => {
+    await test('Footer dialog links on all pages', async () => {
       for (const file of pages) {
         await open(file);
         for (const id of ['install', 'mobile']) {

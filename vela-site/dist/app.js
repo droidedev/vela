@@ -57,7 +57,7 @@ if(share) {
   const local=['localhost','127.0.0.1'].includes(location.hostname)||location.protocol==='file:';
   if(local) share.textContent='Copy a message about VELA';
   share.addEventListener('click',async ()=>{
-    const text=local?'VELA is a free, open-source extension for hiding Reels, Shorts, and suggested posts while keeping messages and Stories.':new URL('./',location.href).href;
+    const text=local?'VELA lets you hide Reels, Shorts, and suggested posts while keeping messages and Stories. It’s free forever and doesn’t collect your data.':new URL('./',location.href).href;
     share.nextElementSibling.textContent=await copyText(text)?(local?'Message copied.':'Project link copied. Only people with site access can open it.'):text;
   });
 }

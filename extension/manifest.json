@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "VELA",
-  "version": "0.1.3",
+  "version": "0.1.4",
+  "default_locale": "en",
   "minimum_chrome_version": "110",
-  "description": "Hide Reels, Shorts, and recommendations across six social networks. Free forever. No ads. We don’t collect your data.",
+  "description": "__MSG_extensionDescription__",
   "permissions": ["storage"],
   "icons": {
     "16": "assets/vela16.png",
@@ -12,7 +13,7 @@
     "128": "assets/vela128.png"
   },
   "action": {
-    "default_title": "VELA — navigate the internet freely.",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "assets/vela16.png",
       "32": "assets/vela32.png",

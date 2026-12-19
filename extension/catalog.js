@@ -1,79 +1,53 @@
-// Shared by the popup and the isolated content scripts. All settings are local.
+// Shared by the popup and isolated content scripts. Keep preference keys stable
+// across updates and independent of the language in which they are displayed.
 (() => {
   const sites = {
     instagram: {
-      name: 'Instagram',
-      enabled: true,
-      keep: 'You can still use Stories, messages, profiles, and search.',
-      exits: [['Home', '/'], ['Messages', '/direct/inbox/']],
-      filters: {
-        reels: ['Reels', 'Feed videos, shortcuts, and links'],
-        explore: ['Explore', 'Recommendations on the Explore tab'],
-        suggestions: ['Suggestions', 'Suggested posts and accounts on Home'],
-        feed: ['Home feed', 'Posts on Home. Stories stay visible.', false],
-      },
+      name: 'Instagram', enabled: true,
+      exits: { home: '/', messages: '/direct/inbox/' },
+      filters: { reels: true, explore: true, suggestions: true, feed: false },
     },
     youtube: {
-      name: 'YouTube',
-      enabled: true,
-      keep: 'You can still search, browse subscriptions and playlists, and read comments.',
-      exits: [['Subscriptions', '/feed/subscriptions'], ['Home', '/']],
-      filters: {
-        shorts: ['Shorts', 'The Shorts tab, videos, and links'],
-        home: ['Home', 'Recommended videos on the homepage'],
-        related: ['Related videos', 'Suggestions beside or below the video'],
-        endscreen: ['End screens', 'Thumbnails during and after a video'],
-        search: ['Search suggestions', 'Extra sections between search results'],
-      },
+      name: 'YouTube', enabled: true,
+      exits: { subscriptions: '/feed/subscriptions', home: '/' },
+      filters: { shorts: true, home: true, related: true, endscreen: true, search: true },
     },
     tiktok: {
       name: 'TikTok',
-      keep: 'You can still use Following, messages, and profiles, and open video links.',
-      exits: [['Following', '/following'], ['Messages', '/messages']],
-      filters: {
-        forYou: ['For You', 'Feed of recommended videos'],
-        explore: ['Explore', 'The Explore page and its shortcut'],
-        suggestions: ['Suggested accounts', 'Profile suggestions in the sidebar'],
-      },
+      exits: { following: '/following', messages: '/messages' },
+      filters: { forYou: true, explore: true, suggestions: true },
     },
     x: {
       name: 'X',
-      keep: 'Use the Following tab to see posts from accounts you follow.',
-      filters: {
-        forYou: ['For You', 'Recommended posts on the For You tab'],
-        trends: ['Trends', 'Trending topics in the sidebar'],
-        suggestions: ['Who to follow', 'Suggestions on Home and in the sidebar'],
-        explore: ['Explore', 'Highlights. Search stays available.'],
-      },
+      filters: { forYou: true, trends: true, suggestions: true, explore: true },
     },
     facebook: {
       name: 'Facebook',
-      keep: 'You can still use Stories, messages, groups, and profiles.',
-      exits: [['Home', '/'], ['Messages', '/messages/']],
-      filters: {
-        reels: ['Reels', 'Short videos, shortcuts, and links'],
-        suggestions: ['Suggestions', 'Suggested posts, people, and pages'],
-        feed: ['Home feed', 'All posts on Home', false],
-      },
+      exits: { home: '/', messages: '/messages/' },
+      filters: { reels: true, suggestions: true, feed: false },
     },
     reddit: {
       name: 'Reddit',
-      keep: 'You can still browse your subreddits, search, and chat.',
-      exits: [['Home', '/'], ['Messages', '/message/inbox/']],
-      filters: {
-        popular: ['Popular and All', 'r/popular, r/all, and their shortcuts'],
-        suggestions: ['Suggested communities', 'Recommended posts and sidebar links'],
-        feed: ['Home feed', 'All posts on Home', false],
-      },
+      exits: { home: '/', messages: '/message/inbox/' },
+      filters: { popular: true, suggestions: true, feed: false },
     },
   };
+
+  const languages = {
+    de: 'Deutsch', en: 'English', es: 'Español', fr: 'Français', it: 'Italiano', 'pt-BR': 'Português (Brasil)',
+  };
+  function languageFor(choice, uiLanguage = chrome.i18n.getUILanguage()) {
+    if (Object.hasOwn(languages, choice)) return choice;
+    const base = uiLanguage.toLowerCase().split(/[-_]/)[0];
+    if (base === 'pt') return 'pt-BR';
+    return Object.hasOwn(languages, base) ? base : 'en';
+  }
+
   // A separate key per option keeps concurrent changes in other windows intact.
-  const defaults = { enabled: true, autoOpen: true, dark: false, motion: true };
+  const defaults = { enabled: true, autoOpen: true, dark: false, motion: true, language: 'auto' };
   for (const [id, site] of Object.entries(sites)) {
     defaults[id] = Boolean(site.enabled);
-    for (const [key, filter] of Object.entries(site.filters)) {
-      defaults[id + '.' + key] = filter[2] !== false;
-    }
+    for (const [key, active] of Object.entries(site.filters)) defaults[id + '.' + key] = active;
   }
-  globalThis.VELA = { sites, defaults };
+  globalThis.VELA = { sites, defaults, languages, languageFor };
 })();

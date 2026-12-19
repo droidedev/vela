@@ -1,20 +1,46 @@
 (() => {
-  const { sites, defaults } = VELA;
+  const { sites, defaults, languages, languageFor } = VELA;
   const { logo, icon } = artwork;
   const $ = sel => document.querySelector(sel);
   const view = $('#view');
   const version = chrome.runtime.getManifest().version;
   const keys = id => Object.keys(sites[id].filters).map(key => id + '.' + key);
-  let prefs, screen = 'list';
+  let prefs, screen = 'list', confirmation = false;
   const trail = [];
+
+  // Chrome localizes the manifest. Read the same bundled messages for the
+  // popup so an explicit language choice can override Chrome's UI language.
+  let messages, requestedLanguage;
+  const t = (key, values) => messages[key].message.replace(/{(\w+)}/g, (_, name) => values[name]);
+  const siteLabel = (key, id) => t(key, { site: sites[id].name });
   function parentLabel() {
     const parent = trail.at(-1);
-    return sites[parent]?.name || ({ settings: 'Settings', about: 'About VELA' })[parent] || 'Apps';
+    return sites[parent]?.name || t(parent === 'settings' || parent === 'about' ? parent : 'apps');
   }
-  let confirmation = false;
+  async function localize() {
+    const language = languageFor(prefs.language);
+    if (language === requestedLanguage) return;
+    requestedLanguage = language;
+    const path = '_locales/' + language.replace('-', '_') + '/messages.json';
+    const catalog = await (await fetch(chrome.runtime.getURL(path))).json();
+    if (language !== requestedLanguage) return;
+    messages = catalog;
+    const focused = document.activeElement?.id;
+    document.documentElement.lang = language;
+    document.title = t('actionTitle');
+    chrome.action.setTitle({ title: document.title });
+    $('#brand').title = t('viewApps');
+    $('#brand').setAttribute('aria-label', 'VELA · ' + t('viewApps'));
+    $('#settings').title = t('settings');
+    $('#settings').setAttribute('aria-label', t('settings'));
+    $('#about').innerHTML = icon('info') + t('about') + ' <span class="version">v' + version + '</span>';
+    saved();
+    draw();
+    if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
+  }
   const selected = id => keys(id).filter(key => prefs[key]).length;
   const count = id => prefs[id] ? selected(id) : 0;
-  const summary = n => n === 1 ? '1 filter' : n + ' filters';
+  const summary = count => t(count === 1 ? 'oneFilter' : 'manyFilters', { count });
   const sw = (key, name) =>
     `<button role="switch" aria-label="${name}" data-switch="${key}" class="switch"></button>`;
   const back = name => `<button id="back" class="back">${icon('back')}${name}</button>`;
@@ -46,18 +72,18 @@
           <i class="stars"></i><i class="cloud"></i><i class="birds"></i>
           <i class="valley"></i><i class="water"></i><i class="boat"></i>
         </div>
-        <div class="focus">${sw('enabled', 'Focus Mode')}<h1>Focus Mode</h1></div>
+        <div class="focus">${sw('enabled', t('focus'))}<h1>${t('focus')}</h1></div>
         <p id="summary" aria-live="polite"></p>
       </section>
-      <h2 class="section-title">Apps</h2>
+      <h2 class="section-title">${t('apps')}</h2>
       <div class="panel apps">
         ${Object.entries(sites).map(([id, site]) => `
           <div class="app-row">
-            <button class="open" data-site="${id}" aria-label="Configure ${site.name}">
+            <button class="open" data-site="${id}" aria-label="${siteLabel('configure', id)}">
               ${logo(id)}<span>${site.name}</span>
               <span class="count" id="count-${id}"></span>${icon('next')}
             </button>
-            ${sw(id, site.name + ' filters')}
+            ${sw(id, siteLabel('siteFilters', id))}
           </div>`).join('')}
       </div>`;
   }
@@ -65,56 +91,65 @@
   function detail(id) {
     const site = sites[id];
     return `
-      <div class="nav">${back('Apps')}<button id="resume">Resume Focus Mode</button></div>
+      <div class="nav">${back(t('apps'))}<button id="resume">${t('resume')}</button></div>
       <section class="site-title">
-        ${logo(id)}<h1>${site.name}</h1>${sw(id, site.name + ' filters')}
+        ${logo(id)}<h1>${site.name}</h1>${sw(id, siteLabel('siteFilters', id))}
       </section>
       <div class="label-line">
-        <h2>What to hide</h2>
+        <h2>${t('hide')}</h2>
         <button id="all"></button>
       </div>
       <div class="panel filters">
-      ${Object.entries(site.filters).map(([key,[title,hint]]) => `
-        <button class="filter" role="switch" aria-label="${title}" aria-describedby="hint-${key}" data-switch="${id}.${key}">
+      ${Object.keys(site.filters).map(key => `
+        <button class="filter" role="switch" aria-label="${t(id + '_' + key)}" aria-describedby="hint-${key}" data-switch="${id}.${key}">
           ${icon(key)}
-          <span class="text">${title}<small id="hint-${key}">${hint}</small></span>
+          <span class="text">${t(id + '_' + key)}<small id="hint-${key}">${t(id + '_' + key + '_hint')}</small></span>
           <span class="switch"></span>
         </button>`).join('')}
       </div>
-      <p class="note">${icon('info')}<span>${site.keep}</span></p>`;
+      <p class="note">${icon('info')}<span>${t(id + '_keep')}</span></p>`;
+  }
+
+  function option(key, symbol, label, hint) {
+    return `
+      <button class="filter" role="switch" aria-label="${t(label)}" data-switch="${key}"
+        ${hint ? 'aria-describedby="hint-' + key + '"' : ''}>
+        ${icon(symbol)}
+        <span class="text">${t(label)}${hint ? `<small id="hint-${key}">${t(hint)}</small>` : ''}</span>
+        <span class="switch"></span>
+      </button>`;
   }
 
   function settings() {
     return `
       <div class="nav">${back(parentLabel())}</div>
-      <h1 class="page-title">Settings</h1>
+      <h1 class="page-title">${t('settings')}</h1>
       <div class="panel filters">
-        <button class="filter" role="switch" aria-label="Show filters for this site" data-switch="autoOpen">
-          ${icon('explore')}<span class="text">Show filters for this site<small>On supported sites, click VELA to go straight to the site’s filters.</small></span>
-          <span class="switch"></span>
-        </button>
-        <button class="filter" role="switch" aria-label="Dark theme" data-switch="dark">
-          ${icon('moon')}<span class="text">Dark theme</span>
-          <span class="switch"></span>
-        </button>
-        <button class="filter" role="switch" aria-label="Animate landscape" data-switch="motion">
-          ${icon('sun')}<span class="text">Animate landscape<small>The light still changes with your local time when animation is off.</small></span>
-          <span class="switch"></span>
-        </button>
+        <label class="filter language" for="language">
+          ${icon('language')}<span class="text">${t('language')}</span>
+          <select id="language">
+            <option value="auto">${t('automatic')} · ${languages[languageFor('auto')]}</option>
+            ${Object.entries(languages).map(([code, name]) =>
+              `<option value="${code}" lang="${code}">${name}</option>`).join('')}
+          </select>
+        </label>
+        ${option('autoOpen', 'explore', 'autoOpen', 'autoOpenHint')}
+        ${option('dark', 'moon', 'darkTheme')}
+        ${option('motion', 'sun', 'motion', 'motionHint')}
       </div>
-      <h2 class="section-title">Your preferences</h2>
+      <h2 class="section-title">${t('preferences')}</h2>
       <div class="panel filters">
         ${confirmation ? `
           <div class="confirm">
-            <strong>Restore default settings?</strong>
-            <p>This resets all your settings and turns on only the default Instagram and YouTube filters.</p>
-            <div><button id="cancel">Cancel</button><button id="confirm">Restore</button></div>
+            <strong>${t('restoreQuestion')}</strong>
+            <p>${t('restoreHint')}</p>
+            <div><button id="cancel">${t('cancel')}</button><button id="confirm">${t('restore')}</button></div>
           </div>` : `
           <button class="filter" id="reset">${icon('reset')}
-            <span class="text">Restore defaults</span>${icon('next')}
+            <span class="text">${t('restoreDefaults')}</span>${icon('next')}
           </button>`}
       </div>
-      <p class="note">${icon('lock')}<span>Your settings stay in this browser. VELA never logs your browsing history or sends your data to a server.</span></p>`;
+      <p class="note">${icon('lock')}<span>${t('localNote')}</span></p>`;
   }
 
   function about() {
@@ -122,19 +157,17 @@
       <div class="nav">${back(parentLabel())}</div>
       <section class="about">
         <img src="../assets/mark.svg" alt="" width="48" height="48">
-        <h1 lang="en">navigate the internet freely.</h1>
-        <span class="version">v${version} · MIT License</span>
-        <p>Choose what you see on social media. VELA is open source and free forever. No ads. No account needed.</p>
+        <h1>${t('about')}</h1>
+        <span class="version">v${version}</span>
       </section>
       <div class="panel filters">
-        <a class="filter" href="source.html" target="_blank" rel="noopener">
-          ${icon('code')}<span class="text">View source code<small>Explore the files installed in Chrome</small></span>${icon('next')}
-        </a>
-        <a class="filter" href="../LICENSE.txt" target="_blank" rel="noopener">
-          ${icon('info')}<span class="text">MIT License</span>${icon('next')}
-        </a>
-      </div>
-      <p class="note">${icon('lock')}<span>VELA checks supported pages on your device to hide the content you choose. We don’t collect your data.</span></p>`;
+        <section class="filter">${icon('check')}
+          <div class="text">${t('free')}<small>${t('freeHint')}</small></div>
+        </section>
+        <section class="filter">${icon('lock')}
+          <div class="text">${t('privacy')}<small>${t('privacyHint')}</small></div>
+        </section>
+      </div>`;
   }
 
   function draw() {
@@ -148,7 +181,7 @@
     document.documentElement.classList.toggle('dark', prefs.dark);
     const theme = $('#theme');
     theme.innerHTML = icon(prefs.dark ? 'sun' : 'moon');
-    theme.title = prefs.dark ? 'Use light theme' : 'Use dark theme';
+    theme.title = t(prefs.dark ? 'useLight' : 'useDark');
     theme.setAttribute('aria-label', theme.title);
     $('#settings').classList.toggle('current', screen === 'settings');
     for (const element of view.querySelectorAll('[data-switch]')) {
@@ -166,12 +199,14 @@
       }
       $('#scene').classList.toggle('paused', !prefs.enabled);
       $('#scene').classList.toggle('motion', prefs.motion);
-      $('#summary').textContent = !prefs.enabled ? 'All filters paused' :
-        !total ? 'Choose filters below' :
-        total + (total === 1 ? ' active filter' : ' active filters') + (enabledSites === 1 ? ' in 1 app' : ' across ' + enabledSites + ' apps');
+      $('#summary').textContent = !prefs.enabled ? t('paused') :
+        !total ? t('choose') : t(total === 1 ? 'summarySingle' :
+          enabledSites === 1 ? 'summaryOneApp' : 'summaryMany', { count: total, apps: enabledSites });
+    } else if (screen === 'settings') {
+      $('#language').value = Object.hasOwn(languages, prefs.language) ? prefs.language : 'auto';
     } else if (sites[screen]) {
       $('#resume').hidden = prefs.enabled;
-      $('#all').textContent = count(screen) === keys(screen).length ? 'Deselect all' : 'Select all';
+      $('#all').textContent = t(count(screen) === keys(screen).length ? 'deselectAll' : 'selectAll');
     }
   }
 
@@ -195,19 +230,25 @@
   }
 
   function saved() {
-    $('#saved').innerHTML = icon('check') + 'Saved locally';
+    $('#saved').innerHTML = icon('check') + t('saved');
+  }
+
+  function sync() {
+    if (!messages || languageFor(prefs.language) !== document.documentElement.lang) return localize();
+    requestedLanguage = document.documentElement.lang;
+    update();
   }
 
   async function save(changes) {
     Object.assign(prefs, changes);
-    update();
+    sync();
     try {
       await chrome.storage.local.set(changes);
       saved();
     } catch {
-      $('#saved').textContent = 'Could not save';
       prefs = await chrome.storage.local.get(defaults);
-      update();
+      await sync();
+      $('#saved').textContent = t('saveError');
     }
   }
 
@@ -227,6 +268,10 @@
     }
     save(patch);
   }
+
+  view.addEventListener('change', event => {
+    if (event.target.id === 'language') save({ language: event.target.value });
+  });
 
   view.addEventListener('click', event => {
     const button = event.target.closest('button');
@@ -259,7 +304,7 @@
       for (const [k,v] of Object.entries(changes)) {
         if (Object.hasOwn(defaults, k)) prefs[k] = v.newValue ?? defaults[k];
       }
-      update();
+      if (requestedLanguage) sync();
     });
     if (prefs.autoOpen) {
       try {
@@ -278,10 +323,8 @@
     $('#settings').innerHTML = icon('settings');
     $('#settings').onclick = () => screen === 'settings' ? goBack() : go('settings');
     $('#brand').onclick = () => go('list', '[data-switch="enabled"]');
-    $('#about').innerHTML = icon('code') + 'Open source <span class="version">v' + version + '</span>';
     $('#about').onclick = () => screen === 'about' ? goBack() : go('about');
-    saved();
-    draw();
+    await localize();
   }
   init();
 })();

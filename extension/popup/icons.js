@@ -44,7 +44,7 @@ const artwork = (() => {
     info: circle + ' M5 2v1H3v2H2v6h1v2h2v1h6v-1h2v-2h1V5h-1V3h-2V2ZM7 4h2v2H7ZM7 7h2v5H7Z',
     lock: 'M6 1h4v1h1v1h1v3h2v9H2V6h2V3h1V2h1Zm0 2v3h4V3ZM4 8v5h8V8Zm3 1h2v3H7Z',
     reset: 'M1 2h2v2h1V3h2V2h5v1h2v2h1v2h1v4h-1v2h-2v1h-2v1H6v-1H4v-1H3v-2h2v1h1v1h4v-1h2v-2h1V7h-1V5h-2V4H6v1H5v1h2v2H1Z',
-    code: 'M3 4h1v2H3v1H2v2h1v1h1v2H3v-1H2v-1H1V9H0V7h1V6h1V5h1ZM9 2h2v2h-1v3H9v3H8v3H7v1H5v-2h1V9h1V6h1V3h1ZM12 4h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-2h1V9h1V7h-1V6h-1Z',
+    language: circle + ' M7 2H5v1H3v2H2v2h3V5h1V3h1Zm2 0v1h1v2h1v2h3V5h-1V3h-2V2ZM7 5v2h2V5ZM2 9v2h1v2h2v1h2v-1H6v-2H5V9Zm5 0v2h2V9Zm4 0v2h-1v2H9v1h2v-1h2v-2h1V9Z',
   };
   shapes.forYou = shapes.home;
   shapes.popular = shapes.trends;

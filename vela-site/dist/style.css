@@ -13,7 +13,7 @@
  --panel:#16293f;--tint:#132640;--line:#314966;--sky:#162354;--mint:#1f514c;--blue:#97caf2;
 }
 *{box-sizing:border-box}
-body,h1,h2,h3,p,pre{margin:0}
+body,h1,h2,h3,p{margin:0}
 body{background:var(--paper);color:var(--ink);font:500 1.0625rem/1.53 DM,system-ui,sans-serif;letter-spacing:-.018em}
 a{color:inherit;text-decoration:none}
 button{color:inherit;cursor:pointer;background:none;padding:0;border:0;font:inherit;letter-spacing:inherit}
@@ -79,18 +79,16 @@ h1 span{color:#f35f3a}
 .btn.donate{min-height:44px;padding:0 17px 2px;--lower:2px;font-size:1rem;gap:10px}
 .btn.donate svg{width:18px;height:18px}
 .btn:hover::after{filter:brightness(1.12)}
-[data-theme=night] :is(.intro .btn:not(.light),.promise .btn,.support .btn,.source main .btn,dialog .btn){--fill:#28577e;--stroke:#0a233d}
+[data-theme=night] :is(.intro .btn:not(.light),.promise .btn,.support .btn,dialog .btn){--fill:#28577e;--stroke:#0a233d}
 .center{flex-direction:column;text-align:center}
-.demo,.split,.source main{padding-block:clamp(84px,9vw,145px)}
+.demo,.split{padding-block:clamp(84px,9vw,145px)}
 .center h2,.split h2{margin-block:18px}
-.center p,.split p,.source main>p,dialog p,details p{color:var(--sub);font-size:1.125rem;line-height:1.65}
+.center p,.split p,dialog p,details p{color:var(--sub);font-size:1.125rem;line-height:1.65}
 .split{display:grid;grid-template-columns:1fr 1.1fr;gap:8%}
 .promise,.support{background:var(--tint)}
 .split p+p{margin-top:1em}
 .mini{color:var(--ocean);font-size:1rem}
-.promise .inline{display:inline-block;margin:18px 0 0 24px;vertical-align:middle}
-.promise .btn{vertical-align:middle}
-.promise .btn,.support .btn,.source main>.btn{margin-top:28px}
+.promise .btn,.support .btn{margin-top:28px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-child{border-top:1px solid var(--line)}
 summary{list-style:none;padding:22px 0;cursor:pointer;font-size:1.16rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -128,23 +126,12 @@ dialog h2{font-size:2.33rem;padding-right:20px}
 dialog p{margin:16px 0 20px;font-size:1rem}
 dialog ol{padding-left:22px;display:grid;gap:12px;font-size:1rem}
 dialog small{font: .9rem Plex,monospace}
-dialog small a{text-decoration:underline}
 .copy,code{font: .96em Plex,monospace}
 .stores{display:flex;gap:12px}
 .stores>div{background:var(--ink);color:var(--paper);display:flex;padding:13px 15px;align-items:center;gap:12px;clip-path:var(--cut);font-weight:640;font-size:1.25rem;line-height:1.26;flex:1}
 .stores svg{width:30px;height:30px}
 .stores small{display:block;font:500 .825rem DM,sans-serif}
 .quiet{margin-bottom:0}
-.source main{padding-top:64px}
-.source h1{font-size:clamp(3.2rem,7vw,6rem);margin-block:20px}
-.source main>p{max-width:660px}
-.inspector{display:grid;grid-template-columns:240px minmax(0,1fr);margin-top:48px;background:var(--panel);border:2px solid var(--ink);box-shadow:5px 5px var(--line)}
-.inspector>nav{padding:10px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);overflow:auto;max-height:650px}
-.inspector a{font: .875rem Plex,monospace;padding:10px}
-.inspector [aria-current]{background:var(--tint);font-weight:bold;color:var(--blue)}
-.filebar{display:flex;align-items:center;background:var(--tint);justify-content:space-between;padding:15px 20px;gap:12px;flex-wrap:wrap}
-.filebar h2{font:1rem Plex,monospace;letter-spacing:0}
-pre{height:585px;overflow:auto;padding:20px;font: .925rem/1.65 Plex,monospace}
 @media(min-width:761px) and (max-width:1060px){
   .top nav{position:static;transform:none;font-size:.94rem}
 }
@@ -169,12 +156,9 @@ pre{height:585px;overflow:auto;padding:20px;font: .925rem/1.65 Plex,monospace}
  .desktop{display:none}
  .overline{gap:7px;font-size:.84rem}.overline svg{width:13px;height:13px}
  .btn.donate{padding-inline:13px;font-size:.9375rem;min-height:40px}
- .center p,.split p,.source main>p,details p{font-size:1.045rem}
+ .center p,.split p,details p{font-size:1.045rem}
  footer .wrap{padding-block:36px;flex-wrap:wrap;justify-content:center}
  footer nav{margin-left:0;justify-content:center;width:100%}
- .inspector{grid-template-columns:minmax(0,1fr)}
- .inspector>nav{flex-direction:row;border:none;border-bottom:1px solid var(--line)}
- .filebar h2,.filebar button{font-size:.9rem}
  .sheet{padding:35px 24px}.stores{flex-direction:column}
 }
 @media(max-width:620px), (max-aspect-ratio: 72/100) {
@@ -191,7 +175,6 @@ pre{height:585px;overflow:auto;padding:20px;font: .925rem/1.65 Plex,monospace}
  .intro .inline{font-size:1rem}
  .nav-actions{gap:6px}
 }
-@media(max-width:520px){.promise .inline{display:block;margin-left:0}}
 @media(max-width:380px){
  .overline{font-size:.75rem}
  .intro .overline svg{display:none}
